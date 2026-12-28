@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Download, Share, PlusSquare, Smartphone, X } from 'lucide-react';
+import { CheckCircle2, Download, PlusSquare, Share, Smartphone, X } from 'lucide-react';
 import { usePWAInstall } from '../hooks/usePWAInstall';
 
 interface PWAInstallButtonProps {
@@ -11,11 +11,31 @@ export function PWAInstallButton({
   variant = 'default',
   className = '',
 }: PWAInstallButtonProps) {
-  const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
+  const { isInstallable, isStandalone, justInstalled, isIOS, install } = usePWAInstall();
   const [showGuide, setShowGuide] = useState(false);
 
-  if (isInstalled) {
+  // Hide automatically when app is already launched as an installed standalone PWA
+  if (isStandalone) {
     return null;
+  }
+
+  const sizeClass =
+    variant === 'compact'
+      ? 'px-3.5 py-2 text-xs'
+      : variant === 'full'
+        ? 'w-full justify-center px-5 py-3 text-sm'
+        : 'px-5 py-3 text-sm';
+
+  // Confirm installation immediately after the user accepts the native prompt
+  if (justInstalled) {
+    return (
+      <span
+        className={`inline-flex items-center gap-2 rounded-lg font-semibold whitespace-nowrap shrink-0 bg-[#EAF1F6] text-[#2E3238] border border-[#3A6B8C]/25 ${sizeClass} ${className}`}
+      >
+        <CheckCircle2 className="h-4 w-4 text-[#3A6B8C] shrink-0" strokeWidth={2} />
+        <span>التطبيق مثبّت</span>
+      </span>
+    );
   }
 
   const handleClick = async () => {
@@ -28,13 +48,6 @@ export function PWAInstallButton({
     }
     setShowGuide(true);
   };
-
-  const sizeClass =
-    variant === 'compact'
-      ? 'px-3.5 py-2 text-xs'
-      : variant === 'full'
-        ? 'w-full justify-center px-5 py-3 text-sm'
-        : 'px-5 py-3 text-sm';
 
   const surfaceClass =
     variant === 'dark'
@@ -54,7 +67,7 @@ export function PWAInstallButton({
 
       {showGuide && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#2E3238]/65 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#181A1D]/70 backdrop-blur-sm p-4"
           onClick={() => setShowGuide(false)}
           role="dialog"
           aria-modal="true"
@@ -67,8 +80,8 @@ export function PWAInstallButton({
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-3">
                 <img
-                  src="/logo-card.jpg"
-                  alt="شعار مصنع حسن"
+                  src="/icon-192.png"
+                  alt="أيقونة تطبيق مصنع حسن"
                   className="h-12 w-12 rounded-xl object-cover border border-[#2E3238]/10"
                 />
                 <div>
@@ -79,7 +92,7 @@ export function PWAInstallButton({
                     تثبيت تطبيق مصنع حسن
                   </h3>
                   <p className="text-xs text-[#3A3D42]/75">
-                    وصول سريع للحاسبة والمعرض من شاشتك الرئيسية
+                    افتح التطبيق مباشرة من شاشتك الرئيسية بدون متصفح
                   </p>
                 </div>
               </div>
@@ -95,27 +108,34 @@ export function PWAInstallButton({
 
             {isIOS ? (
               <div className="mt-5 space-y-3 text-sm text-[#3A3D42]">
-                <div className="flex items-start gap-3 rounded-xl bg-[#EAF1F6]/70 p-3.5">
+                <div className="flex items-start gap-3 rounded-xl bg-[#EAF1F6]/75 p-3.5">
                   <Share className="h-5 w-5 text-[#3A6B8C] shrink-0 mt-0.5" />
                   <p>
-                    1. اضغط على زر <strong className="text-[#2E3238]">مشاركة (Share)</strong> أسفل شاشة متصفح Safari.
+                    1. اضغط على زر <strong className="text-[#2E3238]">المشاركة (Share)</strong> أسفل شاشة Safari.
                   </p>
                 </div>
-                <div className="flex items-start gap-3 rounded-xl bg-[#EAF1F6]/70 p-3.5">
+                <div className="flex items-start gap-3 rounded-xl bg-[#EAF1F6]/75 p-3.5">
                   <PlusSquare className="h-5 w-5 text-[#3A6B8C] shrink-0 mt-0.5" />
                   <p>
-                    2. مرّر للأسفل واختر <strong className="text-[#2E3238]">إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong>.
+                    2. مرّر للأسفل واختر{' '}
+                    <strong className="text-[#2E3238]">إضافة إلى الشاشة الرئيسية / Add to Home Screen</strong>.
                   </p>
                 </div>
               </div>
             ) : (
               <div className="mt-5 space-y-3 text-sm text-[#3A3D42]">
-                <div className="flex items-start gap-3 rounded-xl bg-[#EAF1F6]/70 p-3.5">
+                <div className="flex items-start gap-3 rounded-xl bg-[#EAF1F6]/75 p-3.5">
                   <Smartphone className="h-5 w-5 text-[#3A6B8C] shrink-0 mt-0.5" />
                   <p>
-                    افتح قائمة المتصفح (النقاط الثلاث أعلى الشاشة)، ثم اختر{' '}
-                    <strong className="text-[#2E3238]">تثبيت التطبيق</strong> أو{' '}
-                    <strong className="text-[#2E3238]">الإضافة إلى الشاشة الرئيسية</strong>.
+                    1. اضغط على قائمة المتصفح (النقاط الثلاث أعلى الشاشة) أو زر{' '}
+                    <strong className="text-[#2E3238]">المشاركة</strong>.
+                  </p>
+                </div>
+                <div className="flex items-start gap-3 rounded-xl bg-[#EAF1F6]/75 p-3.5">
+                  <PlusSquare className="h-5 w-5 text-[#3A6B8C] shrink-0 mt-0.5" />
+                  <p>
+                    2. اختر <strong className="text-[#2E3238]">تثبيت التطبيق</strong> أو{' '}
+                    <strong className="text-[#2E3238]">إضافة إلى الشاشة الرئيسية / Add to Home Screen</strong>.
                   </p>
                 </div>
               </div>

@@ -510,7 +510,101 @@ export function createTravertineCladdingPBR(
 }
 
 /**
- * Brushed / Anodized Architectural Aluminum micro-grain texture (albedo modulation + normal + roughness).
+ * Coarse Rough Sand-Textured Matte Powder-Coated Aluminum PBR (Sabla / Fine-Texture Matte).
+ * Produces crisp isotropic mineral grain across albedo, bump, tangent-space normal, and high-roughness maps.
+ */
+export function createSandTexturedAluminumPBR(
+  renderer: THREE.WebGLRenderer,
+  repeatX = 3.5,
+  repeatY = 3.5
+): PBRTextureSet {
+  const size = 512;
+  const rand = seededRandom(747);
+  const [albedoC, aCtx] = makeCanvas(size);
+  const [bumpC, bCtx] = makeCanvas(size);
+  const [roughC, rCtx] = makeCanvas(size);
+
+  // Neutral near-white albedo so profileMat.color renders exact powder-coat hex hues accurately
+  aCtx.fillStyle = '#F6F6F6';
+  aCtx.fillRect(0, 0, size, size);
+  bCtx.fillStyle = '#808080';
+  bCtx.fillRect(0, 0, size, size);
+  // Subtle matte roughness map modulation near 1.0 (multiplied by material.roughness = 0.85)
+  rCtx.fillStyle = '#F2F2F2';
+  rCtx.fillRect(0, 0, size, size);
+
+  // Soft underlying orange-peel powder-coat micro-undulation
+  for (let i = 0; i < 420; i++) {
+    const x = rand() * size;
+    const y = rand() * size;
+    const r = 6 + rand() * 14;
+    const high = rand() > 0.5;
+    const g = bCtx.createRadialGradient(x, y, 0.5, x, y, r);
+    g.addColorStop(0, high ? 'rgba(195,195,195,0.22)' : 'rgba(65,65,65,0.22)');
+    g.addColorStop(1, 'rgba(128,128,128,0)');
+    bCtx.fillStyle = g;
+    bCtx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+
+  // Dense uniform rough sand grain speckles (gives authentic tactile powder-coated matte appearance!)
+  const aImg = aCtx.getImageData(0, 0, size, size);
+  const bImg = bCtx.getImageData(0, 0, size, size);
+  const rImg = rCtx.getImageData(0, 0, size, size);
+  const ad = aImg.data;
+  const bd = bImg.data;
+  const rd = rImg.data;
+
+  for (let i = 0; i < size * size; i++) {
+    const idx = i * 4;
+    const n1 = rand();
+    const n2 = rand();
+    // Crisp high-frequency sand grit height variance
+    const grit = (n1 - 0.5) * 140 + (n2 - 0.5) * 60;
+    const bv = Math.max(0, Math.min(255, Math.round(bd[idx] + grit)));
+    bd[idx] = bv;
+    bd[idx + 1] = bv;
+    bd[idx + 2] = bv;
+
+    // Very subtle tonal speckle so dark colors (charcoal/sumaqi/slate) read authentically textured
+    const toneDelta = Math.round((n1 - 0.5) * 26);
+    const av = Math.max(205, Math.min(255, ad[idx] + toneDelta));
+    ad[idx] = av;
+    ad[idx + 1] = av;
+    ad[idx + 2] = av;
+
+    // Keep effective roughness strictly matte (0.90..1.0 * 0.85 ≈ 0.77..0.85) with occasional micro-mica glint
+    const isMica = n1 > 0.992;
+    const rv = isMica ? 178 : Math.max(225, Math.min(255, 240 + Math.round((n2 - 0.5) * 26)));
+    rd[idx] = rv;
+    rd[idx + 1] = rv;
+    rd[idx + 2] = rv;
+  }
+
+  aCtx.putImageData(aImg, 0, 0);
+  bCtx.putImageData(bImg, 0, 0);
+  rCtx.putImageData(rImg, 0, 0);
+
+  const map = configureTexture(albedoC, renderer, repeatX, repeatY, true);
+  const bumpMap = configureTexture(bumpC, renderer, repeatX, repeatY, false);
+  const normalMap = bumpCanvasToNormalTexture(bumpC, renderer, repeatX, repeatY, 1.45);
+  const roughnessMap = configureTexture(roughC, renderer, repeatX, repeatY, false);
+
+  return {
+    map,
+    bumpMap,
+    normalMap,
+    roughnessMap,
+    dispose: () => {
+      map.dispose();
+      bumpMap.dispose();
+      normalMap.dispose();
+      roughnessMap.dispose();
+    },
+  };
+}
+
+/**
+ * Brushed / Anodized Architectural Aluminum micro-grain texture (for chrome/steel handles & hardware).
  */
 export function createBrushedAluminumPBR(
   renderer: THREE.WebGLRenderer,

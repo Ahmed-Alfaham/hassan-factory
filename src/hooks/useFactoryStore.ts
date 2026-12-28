@@ -22,7 +22,8 @@ function readStoredCatalog(): FactoryCatalogData {
           ? parsed.workTypes
           : INITIAL_FACTORY_DATA.workTypes,
       profileColors:
-        Array.isArray(parsed.profileColors) && parsed.profileColors.length > 0
+        Array.isArray(parsed.profileColors) &&
+        parsed.profileColors.some((c) => c.id.endsWith('-sand'))
           ? parsed.profileColors
           : INITIAL_FACTORY_DATA.profileColors,
       glassOptions:

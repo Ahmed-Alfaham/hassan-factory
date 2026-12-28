@@ -11,6 +11,7 @@ import {
   createGlassWaveNormalTexture,
   createGrassPBR,
   createPoolMosaicTexture,
+  createSandTexturedAluminumPBR,
   createSconceWashTexture,
   createStuccoPBR,
   createTimberPBR,
@@ -166,17 +167,54 @@ function glassParamsFromOption(option: GlassOptionItem) {
 
 function profilePropsFromColor(color: ProfileColorItem) {
   const lower = color.name.toLowerCase();
-  const isWood = lower.includes('خشب') || color.id.includes('wood');
-  const isWhite =
-    color.hex.toLowerCase() === '#f6f7f9' ||
-    color.hex.toLowerCase() === '#ffffff' ||
-    lower.includes('أبيض');
+  const id = color.id.toLowerCase();
+  const hex = color.hex.toLowerCase();
+
+  // Rough Sand-Textured Matte Powder-Coated Aluminum (zero clearcoat gloss, roughness 0.85!)
+  if (id.includes('champagne') || lower.includes('شمبان') || lower.includes('شامبان') || hex === '#a39886') {
+    return {
+      metalness: 0.35,
+      roughness: 0.85,
+      clearcoat: 0.0,
+      clearcoatRoughness: 1.0,
+      envMapIntensity: 0.48,
+    };
+  }
+  if (id.includes('sumaqi') || lower.includes('سماق') || hex === '#482637') {
+    return {
+      metalness: 0.24,
+      roughness: 0.85,
+      clearcoat: 0.0,
+      clearcoatRoughness: 1.0,
+      envMapIntensity: 0.38,
+    };
+  }
+  if (id.includes('slate') || lower.includes('فيلي') || lower.includes('رصاصي') || hex === '#4a5159') {
+    return {
+      metalness: 0.28,
+      roughness: 0.85,
+      clearcoat: 0.0,
+      clearcoatRoughness: 1.0,
+      envMapIntensity: 0.42,
+    };
+  }
+  if (id.includes('charcoal') || lower.includes('فحمي') || hex === '#181a1d') {
+    return {
+      metalness: 0.22,
+      roughness: 0.85,
+      clearcoat: 0.0,
+      clearcoatRoughness: 1.0,
+      envMapIntensity: 0.36,
+    };
+  }
+
+  // Fallback for any custom owner-added color (stays matte sand-textured!)
   return {
-    metalness: isWood ? 0.08 : isWhite ? 0.28 : 0.78,
-    roughness: isWood ? 0.62 : isWhite ? 0.32 : 0.36,
-    clearcoat: isWood ? 0.12 : isWhite ? 0.38 : 0.42,
-    clearcoatRoughness: isWood ? 0.55 : isWhite ? 0.26 : 0.22,
-    envMapIntensity: isWood ? 0.5 : isWhite ? 0.85 : 1.35,
+    metalness: 0.26,
+    roughness: 0.85,
+    clearcoat: 0.0,
+    clearcoatRoughness: 1.0,
+    envMapIntensity: 0.42,
   };
 }
 
@@ -188,6 +226,8 @@ export interface DoorHotspotPosition {
 
 export interface HouseSceneCallbacks {
   onDoorStateChange?: (isOpen: boolean) => void;
+  onWindowsStateChange?: (isOpen: boolean) => void;
+  onFanStateChange?: (isOn: boolean) => void;
   onDoorHotspotMove?: (pos: DoorHotspotPosition) => void;
 }
 
@@ -197,6 +237,7 @@ export interface HouseSceneController {
   setCameraPreset: (presetId: CameraPresetId) => void;
   setWindowsOpen: (isOpen: boolean) => void;
   setDoorOpen: (isOpen: boolean) => void;
+  setExhaustFanOn: (isOn: boolean) => void;
   dispose: () => void;
 }
 
@@ -330,6 +371,7 @@ export function buildHouseScene(
   const deckTimberPBR = createTimberPBR(renderer, 3.6, 2.2, false);
   const soffitTimberPBR = createTimberPBR(renderer, 4.5, 1.8, true);
   const aluminumPBR = createBrushedAluminumPBR(renderer, 1.4, 3.2);
+  const sandAluminumPBR = createSandTexturedAluminumPBR(renderer, 3.6, 3.6);
   const grassPBR = createGrassPBR(renderer);
   const poolMosaicTex = createPoolMosaicTexture(renderer);
   const waterBumpTex = createWaterRippleBumpTexture(renderer);
@@ -522,18 +564,19 @@ export function buildHouseScene(
     depthWrite: false,
   });
 
-  // Dynamic Brushed / Anodized Aluminum / PVC Profile Material
+  // Dynamic Coarse Rough Sand-Textured Matte Aluminum Profile Material (links Door, Sliders, Skylight & Railings!)
   const initProfProps = profilePropsFromColor(initialColor);
   const profileMat = new THREE.MeshPhysicalMaterial({
     color: initialColor.hex,
-    map: aluminumPBR.map,
-    normalMap: aluminumPBR.normalMap,
-    normalScale: new THREE.Vector2(0.32, 0.32),
-    roughnessMap: aluminumPBR.roughnessMap,
+    map: sandAluminumPBR.map,
+    normalMap: sandAluminumPBR.normalMap,
+    normalScale: new THREE.Vector2(0.88, 0.88),
+    roughnessMap: sandAluminumPBR.roughnessMap,
     metalness: initProfProps.metalness,
     roughness: initProfProps.roughness,
-    clearcoat: initProfProps.clearcoat,
-    clearcoatRoughness: initProfProps.clearcoatRoughness,
+    clearcoat: 0.0,
+    clearcoatRoughness: 1.0,
+    flatShading: false,
     envMapIntensity: initProfProps.envMapIntensity,
   });
 
@@ -589,6 +632,50 @@ export function buildHouseScene(
     side: THREE.DoubleSide,
   });
 
+  const frostedBathroomGlassMat = new THREE.MeshPhysicalMaterial({
+    color: '#DDE8EE',
+    normalMap: glassWaveNormalTex,
+    normalScale: new THREE.Vector2(0.08, 0.08),
+    roughness: 0.44,
+    metalness: 0.04,
+    ior: 1.52,
+    reflectivity: 0.72,
+    clearcoat: 0.35,
+    clearcoatRoughness: 0.28,
+    transparent: true,
+    opacity: 0.62,
+    depthWrite: false,
+    envMapIntensity: 0.92,
+  });
+
+  const bathroomTileMat = new THREE.MeshStandardMaterial({
+    color: '#E8EDF0',
+    roughness: 0.42,
+    metalness: 0.04,
+    envMapIntensity: 0.45,
+  });
+
+  const fanHousingMat = new THREE.MeshStandardMaterial({
+    color: '#1D2126',
+    roughness: 0.42,
+    metalness: 0.28,
+    envMapIntensity: 0.65,
+  });
+
+  const fanBladeMat = new THREE.MeshStandardMaterial({
+    color: '#2B3139',
+    roughness: 0.34,
+    metalness: 0.38,
+    envMapIntensity: 0.85,
+  });
+
+  const fanDuctMat = new THREE.MeshStandardMaterial({
+    color: '#111418',
+    roughness: 0.85,
+    metalness: 0.1,
+    envMapIntensity: 0.2,
+  });
+
   const disposables: Array<{ dispose: () => void }> = [
     stuccoPBR,
     claddingPBR,
@@ -596,6 +683,7 @@ export function buildHouseScene(
     deckTimberPBR,
     soffitTimberPBR,
     aluminumPBR,
+    sandAluminumPBR,
     grassPBR,
     poolMosaicTex,
     waterBumpTex,
@@ -630,6 +718,11 @@ export function buildHouseScene(
     profileMat,
     glassMat,
     handrailGlassMat,
+    frostedBathroomGlassMat,
+    bathroomTileMat,
+    fanHousingMat,
+    fanBladeMat,
+    fanDuctMat,
   ];
 
   const trackGeo = <T extends THREE.BufferGeometry>(g: T): T => {
@@ -945,69 +1038,238 @@ export function buildHouseScene(
   addWallSconce(2.18, 2.25, 4.06);
   addWallSconce(4.64, 2.25, 4.06);
 
-  // Helper: Precision Multi-Part Aluminum/PVC Sliding Glass Panel
-  const makeFramedGlassPanel = (
+  // Shared interactive hit lists for independent 2-panel sliding windows & exhaust fan
+  type SlidingSashKey = 'gfLeft' | 'gfRight' | 'ufLeft' | 'ufRight';
+  const windowInteractiveMeshes: THREE.Object3D[] = [];
+  const windowMeshToSash = new Map<THREE.Object3D, SlidingSashKey>();
+  const registerWindowHit = (obj: THREE.Object3D, sashKey?: SlidingSashKey) => {
+    windowInteractiveMeshes.push(obj);
+    if (sashKey) windowMeshToSash.set(obj, sashKey);
+    return obj;
+  };
+  const exhaustInteractiveMeshes: THREE.Object3D[] = [];
+  const registerExhaustHit = (obj: THREE.Object3D) => {
+    exhaustInteractiveMeshes.push(obj);
+    return obj;
+  };
+
+  // Helper: Curved ergonomic sliding pull handle (matches the real sliding window photo!)
+  const addCurvedSlidingHandle = (
+    parent: THREE.Object3D,
+    hx: number,
+    hy: number,
+    faceZ: number,
+    dir: 1 | -1, // +1 projects outward (+Z), -1 projects inward (-Z)
+    reach = 0.044, // Rear exterior handle uses slightly sleeker reach to clear passing front sash!
+    sashKey?: SlidingSashKey
+  ) => {
+    const hGroup = new THREE.Group();
+    hGroup.position.set(hx, hy, faceZ);
+
+    // Beveled metallic oval escutcheon backplate
+    const plate = registerWindowHit(
+      createBox(0.056, 0.29, 0.014, darkMetalMat, 0, 0, dir * 0.007),
+      sashKey
+    );
+    hGroup.add(plate);
+    const plateTrim = registerWindowHit(
+      createBox(0.044, 0.265, 0.016, steelHandleMat, 0, 0, dir * 0.008),
+      sashKey
+    );
+    hGroup.add(plateTrim);
+
+    // Stainless top & bottom mounting screws
+    for (const sy of [0.11, -0.11]) {
+      const screw = new THREE.Mesh(
+        trackGeo(new THREE.CylinderGeometry(0.006, 0.006, 0.02, 10)),
+        darkMetalMat
+      );
+      screw.rotation.x = Math.PI / 2;
+      screw.position.set(0, sy, dir * 0.011);
+      hGroup.add(screw);
+    }
+
+    // Small flush latch lock slide bar inside escutcheon
+    const latch = new THREE.Mesh(
+      trackGeo(new THREE.BoxGeometry(0.012, 0.055, 0.012)),
+      darkMetalMat
+    );
+    latch.position.set(0, 0, dir * 0.018);
+    hGroup.add(latch);
+
+    // Sculpted ergonomic curved D-arch pull bar via CatmullRomCurve3 + TubeGeometry
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, -0.095, dir * 0.01),
+      new THREE.Vector3(0, -0.068, dir * (reach * 0.92)),
+      new THREE.Vector3(0, 0, dir * reach),
+      new THREE.Vector3(0, 0.068, dir * (reach * 0.92)),
+      new THREE.Vector3(0, 0.095, dir * 0.01),
+    ]);
+    const handleTube = new THREE.Mesh(
+      trackGeo(new THREE.TubeGeometry(curve, 18, 0.0125, 10, false)),
+      steelHandleMat
+    );
+    handleTube.castShadow = true;
+    hGroup.add(registerWindowHit(handleTube, sashKey));
+
+    parent.add(hGroup);
+  };
+
+  // Helper: Precision Beveled Wide-Profile 2-Panel Sliding Sash with EPDM Gasket & Interlock Seal
+  const makeBeveledSlidingSash = (
     w: number,
     h: number,
-    frameThick: number,
-    depth: number,
-    withHandle = false,
-    handleSide: 'left' | 'right' = 'left'
+    sashBorder: number,
+    sashDepth: number,
+    handleSide: 'left' | 'right',
+    isFrontTrack: boolean,
+    sashKey: SlidingSashKey
   ) => {
     const g = new THREE.Group();
-    g.add(createBox(w, frameThick, depth, profileMat, 0, h / 2 - frameThick / 2, 0));
-    g.add(createBox(w, frameThick, depth, profileMat, 0, -h / 2 + frameThick / 2, 0));
-    g.add(createBox(frameThick, h - frameThick * 2, depth, profileMat, -w / 2 + frameThick / 2, 0, 0));
-    g.add(createBox(frameThick, h - frameThick * 2, depth, profileMat, w / 2 - frameThick / 2, 0, 0));
-    const pane = createBox(
-      w - frameThick * 2 + 0.015,
-      h - frameThick * 2 + 0.015,
-      0.04,
-      glassMat,
-      0,
-      0,
-      0,
-      false,
-      false
+    const bevel = 0.011;
+
+    // Extruded monolithic aluminum frame with chamfered mitered edges catching crisp sunlight!
+    const outerShape = new THREE.Shape();
+    outerShape.moveTo(-w / 2, -h / 2);
+    outerShape.lineTo(w / 2, -h / 2);
+    outerShape.lineTo(w / 2, h / 2);
+    outerShape.lineTo(-w / 2, h / 2);
+    outerShape.closePath();
+
+    const holeW = w - sashBorder * 2;
+    const holeH = h - sashBorder * 2;
+    const innerHole = new THREE.Path();
+    innerHole.moveTo(-holeW / 2, -holeH / 2);
+    innerHole.lineTo(holeW / 2, -holeH / 2);
+    innerHole.lineTo(holeW / 2, holeH / 2);
+    innerHole.lineTo(-holeW / 2, holeH / 2);
+    innerHole.closePath();
+    outerShape.holes.push(innerHole);
+
+    const frameGeo = trackGeo(
+      new THREE.ExtrudeGeometry(outerShape, {
+        depth: sashDepth,
+        bevelEnabled: true,
+        bevelThickness: bevel,
+        bevelSize: bevel,
+        bevelSegments: 2,
+      })
+    );
+    // Center extruded frame around Z = 0
+    frameGeo.translate(0, 0, -sashDepth / 2);
+    const uvAttr = frameGeo.attributes.uv;
+    for (let i = 0; i < uvAttr.count; i++) {
+      uvAttr.setXY(i, uvAttr.getX(i) * 0.65, uvAttr.getY(i) * 0.65);
+    }
+    uvAttr.needsUpdate = true;
+    frameGeo.computeVertexNormals();
+
+    const sashFrame = new THREE.Mesh(frameGeo, profileMat);
+    sashFrame.castShadow = true;
+    sashFrame.receiveShadow = true;
+    g.add(registerWindowHit(sashFrame, sashKey));
+
+    // Recessed dark EPDM rubber glazing gasket hugging glass perimeter on front & rear faces
+    const gT = 0.015;
+    for (const gz of [0.025, -0.025]) {
+      g.add(createBox(holeW, gT, 0.016, gasketRubberMat, 0, holeH / 2 - gT / 2, gz, false, false));
+      g.add(createBox(holeW, gT, 0.016, gasketRubberMat, 0, -holeH / 2 + gT / 2, gz, false, false));
+      g.add(createBox(gT, holeH - gT * 2, 0.016, gasketRubberMat, -holeW / 2 + gT / 2, 0, gz, false, false));
+      g.add(createBox(gT, holeH - gT * 2, 0.016, gasketRubberMat, holeW / 2 - gT / 2, 0, gz, false, false));
+    }
+
+    // Crisp vertical dark weather-seal / interlock strip along the meeting inner stile
+    const innerEdgeX = handleSide === 'left' ? w / 2 + 0.004 : -w / 2 - 0.004;
+    const sealZ = isFrontTrack ? -sashDepth / 2 + 0.01 : sashDepth / 2 - 0.01;
+    g.add(createBox(0.014, h - 0.02, 0.022, gasketRubberMat, innerEdgeX, 0, sealZ, false, false));
+
+    // Fresnel physical architectural glass pane
+    const pane = registerWindowHit(
+      createBox(holeW + 0.02, holeH + 0.02, 0.04, glassMat, 0, 0, 0, false, false),
+      sashKey
     );
     pane.renderOrder = 3;
     g.add(pane);
 
-    if (withHandle) {
-      const hx = handleSide === 'left' ? -w / 2 + 0.14 : w / 2 - 0.14;
-      g.add(createBox(0.032, 0.42, 0.055, steelHandleMat, hx, -0.06, 0.075));
-      g.add(createBox(0.03, 0.04, 0.05, darkMetalMat, hx, 0.12, 0.05));
-      g.add(createBox(0.03, 0.04, 0.05, darkMetalMat, hx, -0.24, 0.05));
-    }
+    // Curved sliding pull handles on far OUTER stile (exterior + matching interior!)
+    const handleX =
+      handleSide === 'left'
+        ? -w / 2 + sashBorder * 0.5
+        : w / 2 - sashBorder * 0.5;
+    const extFaceZ = sashDepth / 2 + bevel;
+    const intFaceZ = -(sashDepth / 2 + bevel);
+    // Front panel exterior pull has generous 52mm grip; rear panel exterior pull stays 36mm so zero collision when passing!
+    addCurvedSlidingHandle(g, handleX, -0.05, extFaceZ, 1, isFrontTrack ? 0.052 : 0.036, sashKey);
+    addCurvedSlidingHandle(g, handleX, -0.05, intFaceZ, -1, 0.052, sashKey);
+
     return g;
   };
 
-  // Ground Floor Living Room Recessed Sliding System (deep inside stone piers!)
+  // Helper: Outer Dual-Track Aluminum Frame (parallel front & rear tracks top & bottom!)
+  const buildDualTrackFrame = (
+    centerX: number,
+    bottomY: number,
+    width: number,
+    height: number,
+    trackZ: number,
+    frameT: number,
+    frameDepth: number
+  ) => {
+    const fg = new THREE.Group();
+    fg.position.set(centerX, bottomY + height / 2, trackZ);
+    // Outer perimeter jambs, head & sill
+    fg.add(createBox(width, frameT, frameDepth, profileMat, 0, height / 2 - frameT / 2, 0));
+    fg.add(createBox(width, frameT, frameDepth, profileMat, 0, -height / 2 + frameT / 2, 0));
+    fg.add(createBox(frameT, height - frameT * 2, frameDepth, profileMat, -width / 2 + frameT / 2, 0, 0));
+    fg.add(createBox(frameT, height - frameT * 2, frameDepth, profileMat, width / 2 - frameT / 2, 0, 0));
+
+    // Recessed dark dual-track parallel rail channels (front + rear + central divider rib)
+    const innerW = width - frameT * 2;
+    for (const tz of [0.088, -0.088]) {
+      // Bottom stainless sliding roller rail groove
+      fg.add(createBox(innerW, 0.018, 0.048, darkMetalMat, 0, -height / 2 + frameT + 0.008, tz, false, true));
+      fg.add(createBox(innerW, 0.014, 0.012, steelHandleMat, 0, -height / 2 + frameT + 0.016, tz, false, true));
+      // Top guide track channel
+      fg.add(createBox(innerW, 0.022, 0.052, darkMetalMat, 0, height / 2 - frameT - 0.006, tz, false, true));
+    }
+    // Raised center track divider rib separating front & rear tracks visually
+    fg.add(createBox(innerW, 0.026, 0.024, profileMat, 0, -height / 2 + frameT + 0.012, 0));
+    fg.add(createBox(innerW, 0.024, 0.024, profileMat, 0, height / 2 - frameT - 0.008, 0));
+
+    villa.add(fg);
+  };
+
+  // Ground Floor Living Room — Photo-Matched 2-Panel Dual-Track Counter-Sliding System
   const gfOpeningLeft = -5.24;
   const gfOpeningRight = 1.2;
-  const gfWidth = gfOpeningRight - gfOpeningLeft;
+  const gfWidth = gfOpeningRight - gfOpeningLeft; // 6.44
   const gfCenterX = (gfOpeningLeft + gfOpeningRight) / 2;
   const gfBottomY = 0.46;
   const gfHeight = 3.24;
   const gfTrackZ = 3.52;
+  const gfFrameT = 0.12;
+  const gfFrameDepth = 0.34;
+  const gfTrackOffsetZ = 0.088; // Clear 176mm center-to-center track spacing (zero clipping!)
 
-  villa.add(createBox(gfWidth, 0.12, 0.28, profileMat, gfCenterX, gfBottomY + 0.06, gfTrackZ));
-  villa.add(createBox(gfWidth, 0.12, 0.28, profileMat, gfCenterX, gfBottomY + gfHeight - 0.06, gfTrackZ));
-  villa.add(createBox(0.12, gfHeight, 0.28, profileMat, gfOpeningLeft + 0.06, gfBottomY + gfHeight / 2, gfTrackZ));
-  villa.add(createBox(0.12, gfHeight, 0.28, profileMat, gfOpeningRight - 0.06, gfBottomY + gfHeight / 2, gfTrackZ));
+  buildDualTrackFrame(gfCenterX, gfBottomY, gfWidth, gfHeight, gfTrackZ, gfFrameT, gfFrameDepth);
 
-  const gfPanelW = (gfWidth - 0.24) / 3;
-  const gfLeftPanel = makeFramedGlassPanel(gfPanelW, gfHeight - 0.24, 0.09, 0.1);
-  gfLeftPanel.position.set(gfOpeningLeft + 0.12 + gfPanelW * 0.5, gfBottomY + gfHeight / 2, gfTrackZ - 0.055);
+  const gfInnerW = gfWidth - gfFrameT * 2; // 6.2
+  const gfInnerH = gfHeight - gfFrameT * 2 - 0.024;
+  const gfInterlockOverlap = 0.12;
+  const gfPanelW = gfInnerW / 2 + gfInterlockOverlap / 2; // 3.16 (equal wide sashes!)
+  const gfPanelY = gfBottomY + gfHeight / 2;
+  const gfSlideDist = gfInnerW * 0.28; // Both slide cleanly in opposite directions!
+
+  // Left Panel on FRONT track (+Z closer to exterior) — handle on far-left outer stile
+  const gfLeftClosedX = gfOpeningLeft + gfFrameT + gfPanelW / 2;
+  const gfLeftPanel = makeBeveledSlidingSash(gfPanelW, gfInnerH, 0.145, 0.088, 'left', true, 'gfLeft');
+  gfLeftPanel.position.set(gfLeftClosedX, gfPanelY, gfTrackZ + gfTrackOffsetZ);
   villa.add(gfLeftPanel);
 
-  const gfCenterPanel = makeFramedGlassPanel(gfPanelW, gfHeight - 0.24, 0.09, 0.1, true, 'right');
-  const gfCenterClosedX = gfOpeningLeft + 0.12 + gfPanelW * 1.5;
-  gfCenterPanel.position.set(gfCenterClosedX, gfBottomY + gfHeight / 2, gfTrackZ + 0.055);
-  villa.add(gfCenterPanel);
-
-  const gfRightPanel = makeFramedGlassPanel(gfPanelW, gfHeight - 0.24, 0.09, 0.1);
-  gfRightPanel.position.set(gfOpeningLeft + 0.12 + gfPanelW * 2.5, gfBottomY + gfHeight / 2, gfTrackZ - 0.055);
+  // Right Panel on REAR track (-Z closer to interior) — handle on far-right outer stile
+  const gfRightClosedX = gfOpeningRight - gfFrameT - gfPanelW / 2;
+  const gfRightPanel = makeBeveledSlidingSash(gfPanelW, gfInnerH, 0.145, 0.088, 'right', false, 'gfRight');
+  gfRightPanel.position.set(gfRightClosedX, gfPanelY, gfTrackZ - gfTrackOffsetZ);
   villa.add(gfRightPanel);
 
   // ---------------------------------------------------------------------------
@@ -1296,7 +1558,134 @@ export function buildHouseScene(
   villa.add(createBox(0.46, 3.15, 6.25, claddingMat, -6.12, 5.8, -0.45));
   villa.add(createBox(0.46, 3.15, 6.25, stuccoMat, 5.1, 5.8, -0.45));
   villa.add(createBox(1.55, 3.15, 0.52, claddingMat, -5.52, 5.8, 2.52));
-  villa.add(createBox(2.25, 3.15, 0.52, stuccoMat, 4.18, 5.8, 2.52));
+
+  // Upper-Right Front Wall with REAL Cutout Opening for Bathroom Exhaust Fan Window
+  // Aligned flush at top edge y = 7.24 with adjacent upper sliding window!
+  const exCenterX = 4.18;
+  const exSize = 0.78;
+  const exTopY = 7.24;
+  const exBottomY = exTopY - exSize; // 6.46
+  const exCenterY = (exTopY + exBottomY) / 2; // 6.85
+  const exMinX = exCenterX - exSize / 2; // 3.79
+  const exMaxX = exCenterX + exSize / 2; // 4.57
+  const exWallMinX = 3.055;
+  const exWallMaxX = 5.305;
+  const exWallBottomY = 4.225;
+  const exWallTopY = 7.375;
+  const exWallZ = 2.52;
+  const exWallD = 0.52;
+
+  villa.add(createBox(exMinX - exWallMinX, exWallTopY - exWallBottomY, exWallD, stuccoMat, (exWallMinX + exMinX) / 2, 5.8, exWallZ));
+  villa.add(createBox(exWallMaxX - exMaxX, exWallTopY - exWallBottomY, exWallD, stuccoMat, (exMaxX + exWallMaxX) / 2, 5.8, exWallZ));
+  villa.add(createBox(exSize, exBottomY - exWallBottomY, exWallD, stuccoMat, exCenterX, (exWallBottomY + exBottomY) / 2, exWallZ));
+  villa.add(createBox(exSize, exWallTopY - exTopY, exWallD, stuccoMat, exCenterX, (exTopY + exWallTopY) / 2, exWallZ));
+
+  // Small Recessed Bathroom Cavity Behind Opening for Realistic Depth
+  villa.add(createBox(exSize + 0.24, 0.08, 0.76, bathroomTileMat, exCenterX, exTopY + 0.04, 1.88, false, true));
+  villa.add(createBox(exSize + 0.24, 0.08, 0.76, bathroomTileMat, exCenterX, exBottomY - 0.04, 1.88, false, true));
+  villa.add(createBox(0.08, exSize + 0.16, 0.76, bathroomTileMat, exMinX - 0.08, exCenterY, 1.88, false, true));
+  villa.add(createBox(0.08, exSize + 0.16, 0.76, bathroomTileMat, exMaxX + 0.08, exCenterY, 1.88, false, true));
+  villa.add(createBox(exSize + 0.24, exSize + 0.16, 0.08, bathroomTileMat, exCenterX, exCenterY, 1.5, false, true));
+
+  // Fixed Square Bathroom Exhaust Fan Window (NO handles, linked to sand-textured profileMat)
+  const exFrameT = 0.068;
+  const exFrameD = 0.22;
+  const exZ = 2.66;
+  const exhaustGroup = new THREE.Group();
+  exhaustGroup.position.set(exCenterX, exCenterY, exZ);
+
+  // Perimeter fixed outer aluminum frame (sand-textured matte profileMat)
+  exhaustGroup.add(registerExhaustHit(createBox(exSize, exFrameT, exFrameD, profileMat, 0, exSize / 2 - exFrameT / 2, 0)));
+  exhaustGroup.add(registerExhaustHit(createBox(exSize, exFrameT, exFrameD, profileMat, 0, -exSize / 2 + exFrameT / 2, 0)));
+  exhaustGroup.add(registerExhaustHit(createBox(exFrameT, exSize - exFrameT * 2, exFrameD, profileMat, -exSize / 2 + exFrameT / 2, 0, 0)));
+  exhaustGroup.add(registerExhaustHit(createBox(exFrameT, exSize - exFrameT * 2, exFrameD, profileMat, exSize / 2 - exFrameT / 2, 0, 0)));
+
+  // Inner subtle EPDM glazing gasket around frosted glass opening
+  const exInner = exSize - exFrameT * 2;
+  const exGasketT = 0.013;
+  exhaustGroup.add(createBox(exInner, exGasketT, 0.018, gasketRubberMat, 0, exInner / 2 - exGasketT / 2, 0.02, false, false));
+  exhaustGroup.add(createBox(exInner, exGasketT, 0.018, gasketRubberMat, 0, -exInner / 2 + exGasketT / 2, 0.02, false, false));
+  exhaustGroup.add(createBox(exGasketT, exInner - exGasketT * 2, 0.018, gasketRubberMat, -exInner / 2 + exGasketT / 2, 0, 0.02, false, false));
+  exhaustGroup.add(createBox(exGasketT, exInner - exGasketT * 2, 0.018, gasketRubberMat, exInner / 2 - exGasketT / 2, 0, 0.02, false, false));
+
+  // Frosted privacy glass pane with circular mounting hole silhouette
+  const frostedPane = registerExhaustHit(
+    createBox(exInner, exInner, 0.026, frostedBathroomGlassMat, 0, 0, -0.012, false, false)
+  );
+  frostedPane.renderOrder = 3;
+  exhaustGroup.add(frostedPane);
+
+  // Centered Circular Exhaust Fan Housing & Duct Tunnel
+  const fanRadius = 0.215;
+  const fanBezel = new THREE.Mesh(
+    trackGeo(new THREE.TorusGeometry(fanRadius, 0.024, 14, 32)),
+    fanHousingMat
+  );
+  fanBezel.position.z = 0.022;
+  fanBezel.castShadow = true;
+  exhaustGroup.add(registerExhaustHit(fanBezel));
+
+  // Outer recessed dark flange sleeve
+  const fanSleeve = new THREE.Mesh(
+    trackGeo(new THREE.CylinderGeometry(fanRadius + 0.018, fanRadius + 0.018, 0.085, 28, 1, true)),
+    fanHousingMat
+  );
+  fanSleeve.rotation.x = Math.PI / 2;
+  fanSleeve.position.z = -0.01;
+  exhaustGroup.add(registerExhaustHit(fanSleeve));
+
+  // Dark inner duct disc so rotating blades silhouette sharply from exterior
+  const fanBackDisc = new THREE.Mesh(
+    trackGeo(new THREE.CircleGeometry(fanRadius - 0.008, 28)),
+    fanDuctMat
+  );
+  fanBackDisc.position.z = -0.042;
+  exhaustGroup.add(registerExhaustHit(fanBackDisc));
+
+  // Subtle decorative protective outer ring inside bezel
+  const innerRing = new THREE.Mesh(
+    trackGeo(new THREE.TorusGeometry(fanRadius * 0.72, 0.0055, 8, 28)),
+    darkMetalMat
+  );
+  innerRing.position.z = 0.04;
+  exhaustGroup.add(innerRing);
+
+  // Rotating 6-Blade Exhaust Fan Rotor (spins smoothly around Z axis!)
+  const exhaustFanRotor = new THREE.Group();
+  exhaustFanRotor.position.z = 0.004;
+
+  const fanHub = new THREE.Mesh(
+    trackGeo(new THREE.CylinderGeometry(0.056, 0.06, 0.046, 20)),
+    fanHousingMat
+  );
+  fanHub.rotation.x = Math.PI / 2;
+  exhaustFanRotor.add(registerExhaustHit(fanHub));
+
+  const fanCap = new THREE.Mesh(
+    trackGeo(new THREE.CylinderGeometry(0.024, 0.024, 0.052, 16)),
+    steelHandleMat
+  );
+  fanCap.rotation.x = Math.PI / 2;
+  exhaustFanRotor.add(fanCap);
+
+  const bladeCount = 6;
+  const bladeGeo = trackGeo(new THREE.BoxGeometry(0.064, 0.145, 0.012));
+  for (let i = 0; i < bladeCount; i++) {
+    const arm = new THREE.Group();
+    arm.rotation.z = (i * Math.PI * 2) / bladeCount;
+    const blade = new THREE.Mesh(bladeGeo, fanBladeMat);
+    blade.position.set(0.008, 0.118, 0.006);
+    blade.rotation.y = 0.42; // Realistic pitched fan blade angle
+    blade.castShadow = true;
+    arm.add(registerExhaustHit(blade));
+    exhaustFanRotor.add(arm);
+  }
+  exhaustGroup.add(exhaustFanRotor);
+
+  // Crisp subtle sill lip beneath the bathroom exhaust window
+  exhaustGroup.add(createBox(exSize + 0.08, 0.032, exFrameD + 0.06, copingStoneMat, 0, -exSize / 2 - 0.016, 0.02));
+
+  villa.add(exhaustGroup);
 
   // Helper: Extrude a horizontal slab in XZ with a genuine rectangular cutout hole & world-scaled UVs
   const createSlabWithHole = (
@@ -1560,38 +1949,48 @@ export function buildHouseScene(
   villa.add(createBox(0.07, 0.36, 0.5, darkMetalMat, skyCenterX + 1.25, 4.43, skyCenterZ + 0.2));
   villa.add(createBox(1.48, 0.08, 0.54, sofaMat, skyCenterX + 0.65, 4.71, skyCenterZ + 0.2));
 
-  // Upper Floor Panoramic Recessed Sliding Window System
+  // Upper Floor Panoramic — Matching 2-Panel Dual-Track Counter-Sliding Window System
   const ufLeft = -4.74;
   const ufRight = 3.04;
-  const ufW = ufRight - ufLeft;
+  const ufW = ufRight - ufLeft; // 7.78
   const ufCenterX = (ufLeft + ufRight) / 2;
   const ufBottomY = 4.24;
   const ufH = 3.0;
   const ufZ = 2.42;
+  const ufFrameT = 0.115;
+  const ufFrameDepth = 0.34;
+  const ufTrackOffsetZ = 0.088;
 
-  villa.add(createBox(ufW, 0.11, 0.26, profileMat, ufCenterX, ufBottomY + 0.055, ufZ));
-  villa.add(createBox(ufW, 0.11, 0.26, profileMat, ufCenterX, ufBottomY + ufH - 0.055, ufZ));
-  villa.add(createBox(0.11, ufH, 0.26, profileMat, ufLeft + 0.055, ufBottomY + ufH / 2, ufZ));
-  villa.add(createBox(0.11, ufH, 0.26, profileMat, ufRight - 0.055, ufBottomY + ufH / 2, ufZ));
+  buildDualTrackFrame(ufCenterX, ufBottomY, ufW, ufH, ufZ, ufFrameT, ufFrameDepth);
 
-  const ufPanelW = (ufW - 0.22) / 3;
-  const ufLeftPanel = makeFramedGlassPanel(ufPanelW, ufH - 0.22, 0.088, 0.095);
-  ufLeftPanel.position.set(ufLeft + 0.11 + ufPanelW * 0.5, ufBottomY + ufH / 2, ufZ - 0.05);
+  const ufInnerW = ufW - ufFrameT * 2;
+  const ufInnerH = ufH - ufFrameT * 2 - 0.024;
+  const ufInterlockOverlap = 0.12;
+  const ufPanelW = ufInnerW / 2 + ufInterlockOverlap / 2;
+  const ufPanelY = ufBottomY + ufH / 2;
+  const ufSlideDist = ufInnerW * 0.28;
+
+  const ufLeftClosedX = ufLeft + ufFrameT + ufPanelW / 2;
+  const ufLeftPanel = makeBeveledSlidingSash(ufPanelW, ufInnerH, 0.14, 0.088, 'left', true, 'ufLeft');
+  ufLeftPanel.position.set(ufLeftClosedX, ufPanelY, ufZ + ufTrackOffsetZ);
   villa.add(ufLeftPanel);
 
-  const ufMidPanel = makeFramedGlassPanel(ufPanelW, ufH - 0.22, 0.088, 0.095, true, 'left');
-  const ufMidClosedX = ufLeft + 0.11 + ufPanelW * 1.5;
-  ufMidPanel.position.set(ufMidClosedX, ufBottomY + ufH / 2, ufZ + 0.05);
-  villa.add(ufMidPanel);
-
-  const ufRightPanel = makeFramedGlassPanel(ufPanelW, ufH - 0.22, 0.088, 0.095);
-  ufRightPanel.position.set(ufLeft + 0.11 + ufPanelW * 2.5, ufBottomY + ufH / 2, ufZ - 0.05);
+  const ufRightClosedX = ufRight - ufFrameT - ufPanelW / 2;
+  const ufRightPanel = makeBeveledSlidingSash(ufPanelW, ufInnerH, 0.14, 0.088, 'right', false, 'ufRight');
+  ufRightPanel.position.set(ufRightClosedX, ufPanelY, ufZ - ufTrackOffsetZ);
   villa.add(ufRightPanel);
 
-  // Left Side Feature Window
-  const sideWinFrame = makeFramedGlassPanel(2.85, 1.95, 0.09, 0.11);
+  // Left Side Fixed Feature Window
+  const sideWinFrame = new THREE.Group();
   sideWinFrame.rotation.y = Math.PI / 2;
   sideWinFrame.position.set(-6.38, 5.65, -0.45);
+  sideWinFrame.add(createBox(2.85, 0.1, 0.12, profileMat, 0, 1.95 / 2 - 0.05, 0));
+  sideWinFrame.add(createBox(2.85, 0.1, 0.12, profileMat, 0, -1.95 / 2 + 0.05, 0));
+  sideWinFrame.add(createBox(0.1, 1.75, 0.12, profileMat, -2.85 / 2 + 0.05, 0, 0));
+  sideWinFrame.add(createBox(0.1, 1.75, 0.12, profileMat, 2.85 / 2 - 0.05, 0, 0));
+  const sideWinPane = createBox(2.67, 1.77, 0.04, glassMat, 0, 0, 0, false, false);
+  sideWinPane.renderOrder = 3;
+  sideWinFrame.add(sideWinPane);
   villa.add(sideWinFrame);
 
   // Balcony Tempered Glass Balustrade with Aluminum Base Shoe, Spigots & Brushed Steel Rail
@@ -1709,8 +2108,21 @@ export function buildHouseScene(
 
   // Smooth interaction & render-on-demand loop
   let animatingCamera = false;
-  let desiredWindowsOpen = 0;
-  let currentWindowsOpen = 0;
+  const sashDesired: Record<SlidingSashKey, number> = {
+    gfLeft: 0,
+    gfRight: 0,
+    ufLeft: 0,
+    ufRight: 0,
+  };
+  const sashCurrent: Record<SlidingSashKey, number> = {
+    gfLeft: 0,
+    gfRight: 0,
+    ufLeft: 0,
+    ufRight: 0,
+  };
+  const sashKeys: SlidingSashKey[] = ['gfLeft', 'gfRight', 'ufLeft', 'ufRight'];
+  let exhaustFanOn = true;
+  let exhaustFanSpeed = 9.0; // rad/s motor speed with smooth spin-up & coast-down
   let desiredDoorOpen = false;
   let currentDoorSwing = 0; // 0 = closed, 1 = open 90° inward
   let handlePressTimer = 0; // >0 plays downward lever handle press before swinging
@@ -1818,16 +2230,38 @@ export function buildHouseScene(
       }
     }
 
-    // Sliding windows glide
-    if (Math.abs(currentWindowsOpen - desiredWindowsOpen) > 0.002) {
-      currentWindowsOpen = THREE.MathUtils.damp(currentWindowsOpen, desiredWindowsOpen, 6.0, dt);
-      if (Math.abs(currentWindowsOpen - desiredWindowsOpen) <= 0.002) {
-        currentWindowsOpen = desiredWindowsOpen;
-      } else {
-        needsMoreFrames = true;
+    // Independent Opposite Counter-Sliding Glide per sash along parallel front (+Z) & rear (-Z) tracks
+    let sashesMoved = false;
+    for (const key of sashKeys) {
+      if (Math.abs(sashCurrent[key] - sashDesired[key]) > 0.002) {
+        sashCurrent[key] = THREE.MathUtils.damp(sashCurrent[key], sashDesired[key], 5.4, dt);
+        if (Math.abs(sashCurrent[key] - sashDesired[key]) <= 0.002) {
+          sashCurrent[key] = sashDesired[key];
+        } else {
+          needsMoreFrames = true;
+        }
+        sashesMoved = true;
       }
-      gfCenterPanel.position.x = gfCenterClosedX - currentWindowsOpen * (gfPanelW * 0.88);
-      ufMidPanel.position.x = ufMidClosedX + currentWindowsOpen * (ufPanelW * 0.88);
+    }
+    if (sashesMoved) {
+      // Left sashes (front track +Z) glide RIGHT (+X); Right sashes (rear track -Z) glide LEFT (-X)
+      gfLeftPanel.position.x = gfLeftClosedX + sashCurrent.gfLeft * gfSlideDist;
+      gfRightPanel.position.x = gfRightClosedX - sashCurrent.gfRight * gfSlideDist;
+      ufLeftPanel.position.x = ufLeftClosedX + sashCurrent.ufLeft * ufSlideDist;
+      ufRightPanel.position.x = ufRightClosedX - sashCurrent.ufRight * ufSlideDist;
+    }
+
+    // Upper Bathroom Exhaust Fan continuous rotation with smooth spin-up & coast-down damping
+    const targetFanSpeed = exhaustFanOn ? 11.5 : 0;
+    if (Math.abs(exhaustFanSpeed - targetFanSpeed) > 0.02) {
+      exhaustFanSpeed = THREE.MathUtils.damp(exhaustFanSpeed, targetFanSpeed, 3.2, dt);
+      if (Math.abs(exhaustFanSpeed - targetFanSpeed) <= 0.02) {
+        exhaustFanSpeed = targetFanSpeed;
+      }
+    }
+    if (exhaustFanSpeed > 0.01) {
+      exhaustFanRotor.rotation.z -= exhaustFanSpeed * dt;
+      needsMoreFrames = true;
     }
 
     // Mechanical Lever Handle Press -> 90° Inward Door Swing
@@ -1915,6 +2349,27 @@ export function buildHouseScene(
     const hits = raycaster.intersectObjects(doorInteractiveMeshes, false);
     if (hits.length > 0) {
       triggerDoorToggle(!desiredDoorOpen);
+      return;
+    }
+    const fanHits = raycaster.intersectObjects(exhaustInteractiveMeshes, false);
+    if (fanHits.length > 0) {
+      exhaustFanOn = !exhaustFanOn;
+      callbacks?.onFanStateChange?.(exhaustFanOn);
+      lastTimestamp = performance.now();
+      requestRender();
+      return;
+    }
+    const winHits = raycaster.intersectObjects(windowInteractiveMeshes, false);
+    if (winHits.length > 0) {
+      const hitSashKey = windowMeshToSash.get(winHits[0].object);
+      if (hitSashKey) {
+        // Toggle ONLY the clicked sash independently!
+        sashDesired[hitSashKey] = sashDesired[hitSashKey] < 0.5 ? 1 : 0;
+        const anyOpen = sashKeys.some((k) => sashDesired[k] >= 0.5);
+        callbacks?.onWindowsStateChange?.(anyOpen);
+        lastTimestamp = performance.now();
+        requestRender();
+      }
     }
   };
   renderer.domElement.addEventListener('pointerdown', onPointerDown);
@@ -1967,12 +2422,20 @@ export function buildHouseScene(
       requestRender();
     },
     setWindowsOpen(isOpen: boolean) {
-      desiredWindowsOpen = isOpen ? 1 : 0;
+      const target = isOpen ? 1 : 0;
+      for (const key of sashKeys) {
+        sashDesired[key] = target;
+      }
       lastTimestamp = performance.now();
       requestRender();
     },
     setDoorOpen(isOpen: boolean) {
       triggerDoorToggle(isOpen);
+    },
+    setExhaustFanOn(isOn: boolean) {
+      exhaustFanOn = isOn;
+      lastTimestamp = performance.now();
+      requestRender();
     },
     dispose() {
       disposed = true;

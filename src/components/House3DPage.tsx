@@ -6,6 +6,7 @@ import {
   Compass,
   DoorClosed,
   DoorOpen,
+  Fan,
   Hand,
   Layers,
   Palette,
@@ -44,6 +45,7 @@ export default function House3DPage({
   const [activePreset, setActivePreset] = useState<CameraPresetId>('overview');
   const [windowsOpen, setWindowsOpen] = useState(false);
   const [doorOpen, setDoorOpen] = useState(false);
+  const [exhaustFanOn, setExhaustFanOn] = useState(true);
   const [dockTab, setDockTab] = useState<DockTab>('camera');
   const [dockCollapsed, setDockCollapsed] = useState(false);
   const [hotspot, setHotspot] = useState<DoorHotspotPosition>({
@@ -64,6 +66,8 @@ export default function House3DPage({
 
     const controller = buildHouseScene(container, activeColor, activeGlass, {
       onDoorStateChange: (isOpen) => setDoorOpen(isOpen),
+      onWindowsStateChange: (isOpen) => setWindowsOpen(isOpen),
+      onFanStateChange: (isOn) => setExhaustFanOn(isOn),
       onDoorHotspotMove: (pos) => setHotspot(pos),
     });
     controllerRef.current = controller;
@@ -102,6 +106,12 @@ export default function House3DPage({
     const next = !doorOpen;
     setDoorOpen(next);
     controllerRef.current?.setDoorOpen(next);
+  };
+
+  const handleToggleFan = () => {
+    const next = !exhaustFanOn;
+    setExhaustFanOn(next);
+    controllerRef.current?.setExhaustFanOn(next);
   };
 
   const handleSelectPreset = (presetId: CameraPresetId) => {
@@ -231,24 +241,41 @@ export default function House3DPage({
                 </button>
               </div>
 
-              {/* Dedicated Main Door Swing Toggle */}
-              <button
-                type="button"
-                onClick={handleToggleDoor}
-                aria-pressed={doorOpen}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold border transition-all whitespace-nowrap shrink-0 ${
-                  doorOpen
-                    ? 'bg-[#2E3238] text-white border-[#2E3238]'
-                    : 'bg-white text-[#2E3238] border-[#3A6B8C]/40 hover:bg-[#EAF1F6]'
-                }`}
-              >
-                {doorOpen ? (
-                  <DoorOpen className="h-3.5 w-3.5 text-[#9BC6E4]" />
-                ) : (
-                  <DoorClosed className="h-3.5 w-3.5 text-[#3A6B8C]" />
-                )}
-                <span>{doorOpen ? 'إغلاق الباب' : 'فتح / إغلاق الباب'}</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {/* Bathroom Exhaust Fan Toggle */}
+                <button
+                  type="button"
+                  onClick={handleToggleFan}
+                  aria-pressed={exhaustFanOn}
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold border transition-all whitespace-nowrap shrink-0 ${
+                    exhaustFanOn
+                      ? 'bg-[#3A6B8C] text-white border-[#3A6B8C]'
+                      : 'bg-white text-[#2E3238] border-[#2E3238]/20 hover:bg-[#EAF1F6]'
+                  }`}
+                >
+                  <Fan className={`h-3.5 w-3.5 ${exhaustFanOn ? 'text-[#CBE6FA]' : 'text-[#3A6B8C]'}`} />
+                  <span>{exhaustFanOn ? 'إيقاف المفرغة' : 'مفرغة الحمام'}</span>
+                </button>
+
+                {/* Dedicated Main Door Swing Toggle */}
+                <button
+                  type="button"
+                  onClick={handleToggleDoor}
+                  aria-pressed={doorOpen}
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold border transition-all whitespace-nowrap shrink-0 ${
+                    doorOpen
+                      ? 'bg-[#2E3238] text-white border-[#2E3238]'
+                      : 'bg-white text-[#2E3238] border-[#3A6B8C]/40 hover:bg-[#EAF1F6]'
+                  }`}
+                >
+                  {doorOpen ? (
+                    <DoorOpen className="h-3.5 w-3.5 text-[#9BC6E4]" />
+                  ) : (
+                    <DoorClosed className="h-3.5 w-3.5 text-[#3A6B8C]" />
+                  )}
+                  <span>{doorOpen ? 'إغلاق الباب' : 'فتح / إغلاق الباب'}</span>
+                </button>
+              </div>
             </div>
 
             {/* Active Control Content */}
