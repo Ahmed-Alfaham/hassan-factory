@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal-deep: #2e3238;
+  --color-charcoal: #3a3d42;
+  --color-steel: #3a6b8c;
+  --color-steel-dark: #2c536e;
+  --color-steel-light: #4e83a7;
+  --color-sky-soft: #eaf1f6;
+  --color-sky-tint: #f4f8fb;
+  --font-display: "Cairo", system-ui, sans-serif;
+  --font-body: "Tajawal", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    color: #2e3238;
+    background-color: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #3a6b8c;
+    outline-offset: 2px;
+  }
+}
+
+.glass-surface {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(46, 50, 56, 0.08);
+}
+
+.glass-header {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(46, 50, 56, 0.08);
+}
+
+.glass-dark {
+  background: rgba(46, 50, 56, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.steel-gradient-btn {
+  background: linear-gradient(135deg, #2c536e 0%, #3a6b8c 55%, #4c82a6 100%);
+}
+
+.steel-gradient-btn:hover {
+  background: linear-gradient(135deg, #24455c 0%, #315c7a 55%, #3f7396 100%);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

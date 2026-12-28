@@ -1,0 +1,136 @@
+import { useState } from 'react';
+import { Download, Share, PlusSquare, Smartphone, X } from 'lucide-react';
+import { usePWAInstall } from '../hooks/usePWAInstall';
+
+interface PWAInstallButtonProps {
+  variant?: 'default' | 'compact' | 'dark' | 'full';
+  className?: string;
+}
+
+export function PWAInstallButton({
+  variant = 'default',
+  className = '',
+}: PWAInstallButtonProps) {
+  const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
+  const [showGuide, setShowGuide] = useState(false);
+
+  if (isInstalled) {
+    return null;
+  }
+
+  const handleClick = async () => {
+    if (isInstallable) {
+      const outcome = await install();
+      if (outcome === 'unavailable') {
+        setShowGuide(true);
+      }
+      return;
+    }
+    setShowGuide(true);
+  };
+
+  const sizeClass =
+    variant === 'compact'
+      ? 'px-3.5 py-2 text-xs'
+      : variant === 'full'
+        ? 'w-full justify-center px-5 py-3 text-sm'
+        : 'px-5 py-3 text-sm';
+
+  const surfaceClass =
+    variant === 'dark'
+      ? 'steel-gradient-btn text-white border border-white/15'
+      : 'steel-gradient-btn text-white shadow-sm shadow-[#2E3238]/15';
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={handleClick}
+        className={`inline-flex items-center gap-2 rounded-lg font-semibold transition-all duration-150 active:scale-[0.98] whitespace-nowrap shrink-0 ${sizeClass} ${surfaceClass} ${className}`}
+      >
+        <Download className="h-4 w-4 shrink-0" strokeWidth={2} />
+        <span>تثبيت التطبيق</span>
+      </button>
+
+      {showGuide && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#2E3238]/65 backdrop-blur-sm p-4"
+          onClick={() => setShowGuide(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="pwa-guide-title"
+        >
+          <div
+            className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-[#2E3238]/10 text-right"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <img
+                  src="/logo-card.jpg"
+                  alt="شعار مصنع حسن"
+                  className="h-12 w-12 rounded-xl object-cover border border-[#2E3238]/10"
+                />
+                <div>
+                  <h3
+                    id="pwa-guide-title"
+                    className="text-lg font-bold text-[#2E3238]"
+                  >
+                    تثبيت تطبيق مصنع حسن
+                  </h3>
+                  <p className="text-xs text-[#3A3D42]/75">
+                    وصول سريع للحاسبة والمعرض من شاشتك الرئيسية
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowGuide(false)}
+                className="rounded-lg p-2 text-[#3A3D42]/70 hover:bg-[#EAF1F6] hover:text-[#2E3238] transition-colors"
+                aria-label="إغلاق"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            {isIOS ? (
+              <div className="mt-5 space-y-3 text-sm text-[#3A3D42]">
+                <div className="flex items-start gap-3 rounded-xl bg-[#EAF1F6]/70 p-3.5">
+                  <Share className="h-5 w-5 text-[#3A6B8C] shrink-0 mt-0.5" />
+                  <p>
+                    1. اضغط على زر <strong className="text-[#2E3238]">مشاركة (Share)</strong> أسفل شاشة متصفح Safari.
+                  </p>
+                </div>
+                <div className="flex items-start gap-3 rounded-xl bg-[#EAF1F6]/70 p-3.5">
+                  <PlusSquare className="h-5 w-5 text-[#3A6B8C] shrink-0 mt-0.5" />
+                  <p>
+                    2. مرّر للأسفل واختر <strong className="text-[#2E3238]">إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong>.
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <div className="mt-5 space-y-3 text-sm text-[#3A3D42]">
+                <div className="flex items-start gap-3 rounded-xl bg-[#EAF1F6]/70 p-3.5">
+                  <Smartphone className="h-5 w-5 text-[#3A6B8C] shrink-0 mt-0.5" />
+                  <p>
+                    افتح قائمة المتصفح (النقاط الثلاث أعلى الشاشة)، ثم اختر{' '}
+                    <strong className="text-[#2E3238]">تثبيت التطبيق</strong> أو{' '}
+                    <strong className="text-[#2E3238]">الإضافة إلى الشاشة الرئيسية</strong>.
+                  </p>
+                </div>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setShowGuide(false)}
+              className="mt-6 w-full rounded-lg steel-gradient-btn py-2.5 text-sm font-semibold text-white transition-colors"
+            >
+              فهمت
+            </button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
