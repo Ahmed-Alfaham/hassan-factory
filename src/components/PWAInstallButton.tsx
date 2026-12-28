@@ -80,7 +80,7 @@ export function PWAInstallButton({
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-3">
                 <img
-                  src="/icon-192.png"
+                  src="/icon-192.png?v=2"
                   alt="أيقونة تطبيق مصنع حسن"
                   className="h-12 w-12 rounded-xl object-cover border border-[#2E3238]/10 dark:border-white/15 bg-white"
                 />

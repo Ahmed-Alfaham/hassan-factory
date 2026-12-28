@@ -1,11 +1,11 @@
-const CACHE_NAME = 'hassan-factory-pwa-v1';
+const CACHE_NAME = 'hassan-factory-pwa-v2';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
-  '/manifest.json',
-  '/icon-192.png',
-  '/icon-512.png',
-  '/apple-touch-icon.png',
+  '/manifest.json?v=2',
+  '/icon-192.png?v=2',
+  '/icon-512.png?v=2',
+  '/apple-touch-icon.png?v=2',
   '/logo-card.jpg',
 ];
 
