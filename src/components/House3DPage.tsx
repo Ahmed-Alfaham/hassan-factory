@@ -153,13 +153,13 @@ export default function House3DPage({
           <span>العودة للرئيسية</span>
         </button>
 
-        <div className="pointer-events-auto hidden sm:flex items-center gap-2.5 rounded-xl bg-white/92 px-4 py-2 shadow-md border border-[#2E3238]/10">
+        <div className="pointer-events-auto hidden sm:flex items-center gap-2.5 rounded-xl bg-white/92 dark:bg-[#1C2128]/95 px-4 py-2 shadow-md border border-[#2E3238]/10 dark:border-white/15">
           <img
             src="/logo-card.jpg"
             alt="شعار مصنع حسن"
-            className="h-7 w-7 rounded-md object-cover border border-[#2E3238]/10"
+            className="h-7 w-7 rounded-md object-cover border border-[#2E3238]/10 dark:border-white/15 bg-white"
           />
-          <span className="font-[var(--font-display)] text-sm font-bold text-[#2E3238]">
+          <span className="font-[var(--font-display)] text-sm font-bold text-[#2E3238] dark:text-[#F1F5F9]">
             معاينة المنزل 3D
           </span>
         </div>
@@ -170,7 +170,7 @@ export default function House3DPage({
           className={`pointer-events-auto inline-flex items-center gap-2 rounded-xl px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-bold shadow-lg border transition-colors whitespace-nowrap shrink-0 ${
             windowsOpen
               ? 'bg-[#3A6B8C] text-white border-[#3A6B8C]'
-              : 'bg-white/94 text-[#2E3238] border-[#2E3238]/12 hover:bg-[#EAF1F6]'
+              : 'bg-white/94 text-[#2E3238] border-[#2E3238]/12 hover:bg-[#EAF1F6] dark:bg-[#1C2128]/95 dark:text-[#F1F5F9] dark:border-white/15 dark:hover:bg-[#262E39]'
           }`}
         >
           <Layers className="h-4 w-4 shrink-0" />
@@ -199,9 +199,9 @@ export default function House3DPage({
         </button>
 
         {!dockCollapsed && (
-          <div className="pointer-events-auto w-full rounded-2xl bg-[#FFFFFFF2] shadow-2xl border border-[#2E3238]/12 overflow-hidden">
+          <div className="pointer-events-auto w-full rounded-2xl bg-[#FFFFFFF2] dark:bg-[#1C2128F2] shadow-2xl border border-[#2E3238]/12 dark:border-white/12 overflow-hidden">
             {/* Compact Tab Selector + Dedicated "فتح / إغلاق الباب" Toggle */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2E3238]/8 px-3 py-2 bg-[#F4F8FB]">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2E3238]/8 dark:border-white/10 px-3 py-2 bg-[#F4F8FB] dark:bg-[#15191E]">
               <div className="flex flex-wrap items-center gap-1">
                 <button
                   type="button"
@@ -209,7 +209,7 @@ export default function House3DPage({
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors whitespace-nowrap shrink-0 ${
                     dockTab === 'camera'
                       ? 'bg-[#3A6B8C] text-white'
-                      : 'text-[#3A3D42] hover:bg-[#EAF1F6]'
+                      : 'text-[#3A3D42] hover:bg-[#EAF1F6] dark:text-[#CBD5E1] dark:hover:bg-white/10'
                   }`}
                 >
                   <Compass className="h-3.5 w-3.5" />
@@ -221,7 +221,7 @@ export default function House3DPage({
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors whitespace-nowrap shrink-0 ${
                     dockTab === 'profile'
                       ? 'bg-[#3A6B8C] text-white'
-                      : 'text-[#3A3D42] hover:bg-[#EAF1F6]'
+                      : 'text-[#3A3D42] hover:bg-[#EAF1F6] dark:text-[#CBD5E1] dark:hover:bg-white/10'
                   }`}
                 >
                   <Palette className="h-3.5 w-3.5" />
@@ -233,7 +233,7 @@ export default function House3DPage({
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors whitespace-nowrap shrink-0 ${
                     dockTab === 'glass'
                       ? 'bg-[#3A6B8C] text-white'
-                      : 'text-[#3A3D42] hover:bg-[#EAF1F6]'
+                      : 'text-[#3A3D42] hover:bg-[#EAF1F6] dark:text-[#CBD5E1] dark:hover:bg-white/10'
                   }`}
                 >
                   <Layers className="h-3.5 w-3.5" />
@@ -250,10 +250,10 @@ export default function House3DPage({
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold border transition-all whitespace-nowrap shrink-0 ${
                     exhaustFanOn
                       ? 'bg-[#3A6B8C] text-white border-[#3A6B8C]'
-                      : 'bg-white text-[#2E3238] border-[#2E3238]/20 hover:bg-[#EAF1F6]'
+                      : 'bg-white text-[#2E3238] border-[#2E3238]/20 hover:bg-[#EAF1F6] dark:bg-[#232932] dark:text-[#E6ECF2] dark:border-white/15 dark:hover:bg-[#2D3541]'
                   }`}
                 >
-                  <Fan className={`h-3.5 w-3.5 ${exhaustFanOn ? 'text-[#CBE6FA]' : 'text-[#3A6B8C]'}`} />
+                  <Fan className={`h-3.5 w-3.5 ${exhaustFanOn ? 'text-[#CBE6FA]' : 'text-[#3A6B8C] dark:text-[#7BB2D9]'}`} />
                   <span>{exhaustFanOn ? 'إيقاف المفرغة' : 'مفرغة الحمام'}</span>
                 </button>
 
@@ -264,14 +264,14 @@ export default function House3DPage({
                   aria-pressed={doorOpen}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold border transition-all whitespace-nowrap shrink-0 ${
                     doorOpen
-                      ? 'bg-[#2E3238] text-white border-[#2E3238]'
-                      : 'bg-white text-[#2E3238] border-[#3A6B8C]/40 hover:bg-[#EAF1F6]'
+                      ? 'bg-[#2E3238] text-white border-[#2E3238] dark:bg-[#2E3744] dark:border-white/25'
+                      : 'bg-white text-[#2E3238] border-[#3A6B8C]/40 hover:bg-[#EAF1F6] dark:bg-[#232932] dark:text-[#E6ECF2] dark:border-white/15 dark:hover:bg-[#2D3541]'
                   }`}
                 >
                   {doorOpen ? (
                     <DoorOpen className="h-3.5 w-3.5 text-[#9BC6E4]" />
                   ) : (
-                    <DoorClosed className="h-3.5 w-3.5 text-[#3A6B8C]" />
+                    <DoorClosed className="h-3.5 w-3.5 text-[#3A6B8C] dark:text-[#7BB2D9]" />
                   )}
                   <span>{doorOpen ? 'إغلاق الباب' : 'فتح / إغلاق الباب'}</span>
                 </button>
@@ -291,8 +291,8 @@ export default function House3DPage({
                         onClick={() => handleSelectPreset(preset.id)}
                         className={`rounded-lg px-3.5 py-2 text-xs font-bold transition-colors whitespace-nowrap shrink-0 border ${
                           active
-                            ? 'bg-[#2E3238] text-white border-[#2E3238]'
-                            : 'bg-[#F4F8FB] text-[#2E3238] border-[#2E3238]/12 hover:bg-[#EAF1F6]'
+                            ? 'bg-[#2E3238] text-white border-[#2E3238] dark:bg-[#3A6B8C] dark:border-[#3A6B8C]'
+                            : 'bg-[#F4F8FB] text-[#2E3238] border-[#2E3238]/12 hover:bg-[#EAF1F6] dark:bg-[#232932] dark:text-[#E6ECF2] dark:border-white/12 dark:hover:bg-[#2C3542]'
                         }`}
                       >
                         {preset.label}
@@ -313,8 +313,8 @@ export default function House3DPage({
                         onClick={() => setSelectedColorId(color.id)}
                         className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
                           active
-                            ? 'border-[#3A6B8C] bg-[#EAF1F6] text-[#2E3238]'
-                            : 'border-[#2E3238]/12 bg-white text-[#3A3D42] hover:bg-[#F4F8FB]'
+                            ? 'border-[#3A6B8C] bg-[#EAF1F6] text-[#2E3238] dark:border-[#7BB2D9] dark:bg-[#2B3543] dark:text-white'
+                            : 'border-[#2E3238]/12 bg-white text-[#3A3D42] hover:bg-[#F4F8FB] dark:border-white/12 dark:bg-[#232932] dark:text-[#CBD5E1] dark:hover:bg-[#2C3542]'
                         }`}
                       >
                         <span
@@ -342,8 +342,8 @@ export default function House3DPage({
                         onClick={() => setSelectedGlassId(glass.id)}
                         className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
                           active
-                            ? 'border-[#3A6B8C] bg-[#EAF1F6] text-[#2E3238]'
-                            : 'border-[#2E3238]/12 bg-white text-[#3A3D42] hover:bg-[#F4F8FB]'
+                            ? 'border-[#3A6B8C] bg-[#EAF1F6] text-[#2E3238] dark:border-[#7BB2D9] dark:bg-[#2B3543] dark:text-white'
+                            : 'border-[#2E3238]/12 bg-white text-[#3A3D42] hover:bg-[#F4F8FB] dark:border-white/12 dark:bg-[#232932] dark:text-[#CBD5E1] dark:hover:bg-[#2C3542]'
                         }`}
                       >
                         <span

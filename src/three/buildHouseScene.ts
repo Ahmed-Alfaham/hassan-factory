@@ -248,6 +248,11 @@ export function buildHouseScene(
   callbacks?: HouseSceneCallbacks
 ): HouseSceneController {
   const isSoftwareGl = detectSoftwareWebGL();
+  const isCompactDevice = window.innerWidth <= 1024;
+  const getTargetPixelRatio = () => {
+    if (isSoftwareGl || window.innerWidth <= 1024) return 1.0;
+    return Math.min(window.devicePixelRatio, 1.5);
+  };
   const width = Math.max(container.clientWidth, 1);
   const height = Math.max(container.clientHeight, 1);
 
@@ -259,10 +264,10 @@ export function buildHouseScene(
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   // Balanced photographic exposure for rich sunlight contrast & crisp shadow depth
   renderer.toneMappingExposure = 0.94;
-  renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(getTargetPixelRatio());
   renderer.setSize(width, height);
   renderer.shadowMap.enabled = !isSoftwareGl;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = isCompactDevice ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
   renderer.domElement.style.display = 'block';
   renderer.domElement.style.width = '100%';
   renderer.domElement.style.height = '100%';
@@ -327,16 +332,17 @@ export function buildHouseScene(
   sunLight.position.set(_sunPos.x * 34, _sunPos.y * 34, _sunPos.z * 34);
   sunLight.castShadow = !isSoftwareGl;
   if (sunLight.castShadow) {
-    sunLight.shadow.mapSize.set(2048, 2048);
+    const shadowSize = isCompactDevice ? 1024 : 2048;
+    sunLight.shadow.mapSize.set(shadowSize, shadowSize);
     sunLight.shadow.camera.near = 6;
-    sunLight.shadow.camera.far = 72;
-    sunLight.shadow.camera.left = -16;
-    sunLight.shadow.camera.right = 16;
-    sunLight.shadow.camera.top = 14;
-    sunLight.shadow.camera.bottom = -12;
+    sunLight.shadow.camera.far = 68;
+    sunLight.shadow.camera.left = -13;
+    sunLight.shadow.camera.right = 13;
+    sunLight.shadow.camera.top = 11.5;
+    sunLight.shadow.camera.bottom = -9.5;
     sunLight.shadow.bias = -0.0004;
     sunLight.shadow.normalBias = 0.028;
-    sunLight.shadow.radius = 2.6;
+    sunLight.shadow.radius = isCompactDevice ? 1.5 : 2.6;
   }
   scene.add(sunLight);
 
@@ -346,21 +352,24 @@ export function buildHouseScene(
   scene.add(rimLight);
 
   // Warm recessed interior lighting visible through sliding glass doors & entrance door
-  const livingInteriorGlow = new THREE.PointLight('#FFC378', 3.4, 15, 1.45);
+  const livingInteriorGlow = new THREE.PointLight('#FFC378', isCompactDevice ? 3.8 : 3.4, 15, 1.45);
   livingInteriorGlow.position.set(-2.0, 2.85, 0.25);
   scene.add(livingInteriorGlow);
 
-  const foyerInteriorGlow = new THREE.PointLight('#FFBF70', 4.6, 12, 1.4);
+  const foyerInteriorGlow = new THREE.PointLight('#FFBF70', isCompactDevice ? 5.8 : 4.6, 13, 1.4);
   foyerInteriorGlow.position.set(3.45, 2.58, -0.35);
   scene.add(foyerInteriorGlow);
 
-  const foyerWallWashGlow = new THREE.PointLight('#FFD199', 2.8, 9, 1.5);
-  foyerWallWashGlow.position.set(3.45, 2.15, -2.5);
-  scene.add(foyerWallWashGlow);
+  // Secondary interior fill lights run on desktop only to keep fragment shaders fast on tablets/phones
+  if (!isCompactDevice) {
+    const foyerWallWashGlow = new THREE.PointLight('#FFD199', 2.8, 9, 1.5);
+    foyerWallWashGlow.position.set(3.45, 2.15, -2.5);
+    scene.add(foyerWallWashGlow);
 
-  const bedroomInteriorGlow = new THREE.PointLight('#FFCC8A', 2.2, 11, 1.55);
-  bedroomInteriorGlow.position.set(-1.3, 6.2, -0.4);
-  scene.add(bedroomInteriorGlow);
+    const bedroomInteriorGlow = new THREE.PointLight('#FFCC8A', 2.2, 11, 1.55);
+    bedroomInteriorGlow.position.set(-1.3, 6.2, -0.4);
+    scene.add(bedroomInteriorGlow);
+  }
 
   // ---------------------------------------------------------------------------
   // 3. PROCEDURAL PBR TEXTURES & MATERIALS (NORMAL + ROUGHNESS + FRESNEL GLASS)
@@ -764,7 +773,7 @@ export function buildHouseScene(
     lens.position.set(x, y - 0.008, z);
     scene.add(lens);
 
-    if (withLight) {
+    if (withLight && !isCompactDevice) {
       const spot = new THREE.SpotLight('#FFD291', intensity, 9, Math.PI / 2.6, 0.65, 1.4);
       spot.position.set(x, y - 0.06, z);
       spot.target.position.set(x, 0.2, z);
@@ -1922,10 +1931,12 @@ export function buildHouseScene(
   scene.add(skylightSunBounce);
   scene.add(skylightSunBounce.target);
 
-  // Subtle recessed shaft soft skylight glow filling interior walls around the hole
-  const skylightAmbientFill = new THREE.PointLight('#EBF5FF', 2.4, 7.5, 1.5);
-  skylightAmbientFill.position.set(skyCenterX, 6.75, skyCenterZ);
-  scene.add(skylightAmbientFill);
+  // Subtle recessed shaft soft skylight glow filling interior walls around the hole (desktop only)
+  if (!isCompactDevice) {
+    const skylightAmbientFill = new THREE.PointLight('#EBF5FF', 2.4, 7.5, 1.5);
+    skylightAmbientFill.position.set(skyCenterX, 6.75, skyCenterZ);
+    scene.add(skylightAmbientFill);
+  }
 
   // Recessed LED spots under upper roof overhang
   addRecessedSpot(-4.1, 7.28, 3.45, false);
@@ -1979,19 +1990,6 @@ export function buildHouseScene(
   const ufRightPanel = makeBeveledSlidingSash(ufPanelW, ufInnerH, 0.14, 0.088, 'right', false, 'ufRight');
   ufRightPanel.position.set(ufRightClosedX, ufPanelY, ufZ - ufTrackOffsetZ);
   villa.add(ufRightPanel);
-
-  // Left Side Fixed Feature Window
-  const sideWinFrame = new THREE.Group();
-  sideWinFrame.rotation.y = Math.PI / 2;
-  sideWinFrame.position.set(-6.38, 5.65, -0.45);
-  sideWinFrame.add(createBox(2.85, 0.1, 0.12, profileMat, 0, 1.95 / 2 - 0.05, 0));
-  sideWinFrame.add(createBox(2.85, 0.1, 0.12, profileMat, 0, -1.95 / 2 + 0.05, 0));
-  sideWinFrame.add(createBox(0.1, 1.75, 0.12, profileMat, -2.85 / 2 + 0.05, 0, 0));
-  sideWinFrame.add(createBox(0.1, 1.75, 0.12, profileMat, 2.85 / 2 - 0.05, 0, 0));
-  const sideWinPane = createBox(2.67, 1.77, 0.04, glassMat, 0, 0, 0, false, false);
-  sideWinPane.renderOrder = 3;
-  sideWinFrame.add(sideWinPane);
-  villa.add(sideWinFrame);
 
   // Balcony Tempered Glass Balustrade with Aluminum Base Shoe, Spigots & Brushed Steel Rail
   const railZ = 4.78;
@@ -2140,6 +2138,10 @@ export function buildHouseScene(
   let renderBusy = false;
   let renderDirty = false;
 
+  let lastHotspotX = -9999;
+  let lastHotspotY = -9999;
+  let lastHotspotVisible = false;
+
   const updateHotspotProjection = () => {
     if (!callbacks?.onDoorHotspotMove) return;
     handleAnchor.updateWorldMatrix(true, false);
@@ -2156,11 +2158,23 @@ export function buildHouseScene(
       _hotspotWorld.y <= 0.88;
     const dist = camera.position.distanceTo(doorPivot.position);
 
-    callbacks.onDoorHotspotMove({
-      x: ((_hotspotWorld.x + 1) / 2) * w,
-      y: ((-_hotspotWorld.y + 1) / 2) * h,
-      visible: inFront && inBounds && dist < 24,
-    });
+    const nextX = Math.round(((_hotspotWorld.x + 1) / 2) * w);
+    const nextY = Math.round(((-_hotspotWorld.y + 1) / 2) * h);
+    const nextVisible = inFront && inBounds && dist < 24;
+
+    if (
+      nextVisible !== lastHotspotVisible ||
+      (nextVisible && (Math.abs(nextX - lastHotspotX) >= 1 || Math.abs(nextY - lastHotspotY) >= 1))
+    ) {
+      lastHotspotX = nextX;
+      lastHotspotY = nextY;
+      lastHotspotVisible = nextVisible;
+      callbacks.onDoorHotspotMove({
+        x: nextX,
+        y: nextY,
+        visible: nextVisible,
+      });
+    }
   };
 
   const triggerDoorToggle = (open: boolean) => {
@@ -2381,6 +2395,7 @@ export function buildHouseScene(
     const h = Math.max(container.clientHeight, 1);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    renderer.setPixelRatio(getTargetPixelRatio());
     renderer.setSize(w, h);
     requestRender();
   };

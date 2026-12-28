@@ -188,18 +188,18 @@ export function CostCalculator({
   return (
     <section
       id="calculator"
-      className="relative bg-gradient-to-b from-[#EAF1F6] via-[#F2F6FA] to-[#EAF1F6] py-14 sm:py-20"
+      className="relative bg-gradient-to-b from-[#EAF1F6] via-[#F2F6FA] to-[#EAF1F6] dark:from-[#171B20] dark:via-[#191E24] dark:to-[#171B20] py-14 sm:py-20 transition-colors duration-200"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-10">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold text-[#3A6B8C]">
+            <p className="text-sm font-semibold text-[#3A6B8C] dark:text-[#7BB2D9]">
               حاسبة المساحة والتكلفة
             </p>
-            <h2 className="mt-1 font-[var(--font-display)] text-2xl sm:text-3xl lg:text-4xl font-bold text-[#2E3238]">
+            <h2 className="mt-1 font-[var(--font-display)] text-2xl sm:text-3xl lg:text-4xl font-bold text-[#2E3238] dark:text-[#F1F5F9]">
               احسب تكلفة مشروعك التقديرية فوراً
             </h2>
-            <p className="mt-2 text-sm sm:text-base text-[#3A3D42]/85">
+            <p className="mt-2 text-sm sm:text-base text-[#3A3D42]/85 dark:text-[#A9B4C2]">
               اختر نوع العمل والقياسات ولون المقطع والزجاج، ثم أرسل جميع التفاصيل مباشرة إلى واتساب المصنع ({FACTORY_PHONE_LOCAL}).
             </p>
           </div>
@@ -208,7 +208,7 @@ export function CostCalculator({
             <button
               type="button"
               onClick={onOpenCatalogManager}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#2E3238] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#3A3D42] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#2E3238] dark:bg-[#262E39] dark:border dark:border-white/15 px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#3A3D42] dark:hover:bg-[#313B49] transition-colors whitespace-nowrap shrink-0"
             >
               <Settings2 className="h-4 w-4 text-[#7BB2D9]" />
               <span>تعديل الأسعار والألوان والمقاطع</span>
@@ -218,10 +218,10 @@ export function CostCalculator({
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
           {/* Controls Panel */}
-          <div className="glass-surface rounded-2xl p-5 sm:p-7 shadow-lg shadow-[#2E3238]/6 lg:col-span-7 space-y-6">
+          <div className="glass-surface rounded-2xl p-5 sm:p-7 shadow-lg shadow-[#2E3238]/6 dark:shadow-black/30 lg:col-span-7 space-y-6">
             {/* 1. Work Type */}
             <div>
-              <label className="block text-sm font-bold text-[#2E3238] mb-2.5">
+              <label className="block text-sm font-bold text-[#2E3238] dark:text-[#F1F5F9] mb-2.5">
                 1. نوع العمل
               </label>
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
@@ -235,7 +235,7 @@ export function CostCalculator({
                       className={`rounded-xl border px-3 py-3 text-center text-sm font-bold transition-all duration-150 ${
                         active
                           ? 'border-[#3A6B8C] bg-[#3A6B8C] text-white shadow-sm'
-                          : 'border-[#2E3238]/12 bg-white text-[#2E3238] hover:border-[#3A6B8C]/40 hover:bg-[#F4F8FB]'
+                          : 'border-[#2E3238]/12 bg-white text-[#2E3238] hover:border-[#3A6B8C]/40 hover:bg-[#F4F8FB] dark:border-white/12 dark:bg-[#232932] dark:text-[#E6ECF2] dark:hover:border-[#7BB2D9]/50 dark:hover:bg-[#2A323D]'
                       }`}
                     >
                       {wt.label}
@@ -244,7 +244,7 @@ export function CostCalculator({
                 })}
               </div>
               {activeWorkType?.description && (
-                <p className="mt-2 text-xs text-[#3A3D42]/80">
+                <p className="mt-2 text-xs text-[#3A3D42]/80 dark:text-[#94A3B8]">
                   {activeWorkType.description}
                 </p>
               )}
@@ -253,17 +253,17 @@ export function CostCalculator({
             {/* 2. Dimensions & Unit */}
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                <label className="text-sm font-bold text-[#2E3238]">
+                <label className="text-sm font-bold text-[#2E3238] dark:text-[#F1F5F9]">
                   2. القياسات والعدد
                 </label>
-                <div className="inline-flex rounded-lg bg-[#EAF1F6] p-1 border border-[#2E3238]/8">
+                <div className="inline-flex rounded-lg bg-[#EAF1F6] p-1 border border-[#2E3238]/8 dark:bg-[#15191E] dark:border-white/10">
                   <button
                     type="button"
                     onClick={() => handleUnitChange('cm')}
                     className={`rounded-md px-3 py-1 text-xs font-bold transition-colors ${
                       unit === 'cm'
-                        ? 'bg-white text-[#2E3238] shadow-xs'
-                        : 'text-[#3A3D42]/75 hover:text-[#2E3238]'
+                        ? 'bg-white text-[#2E3238] shadow-xs dark:bg-[#2A333F] dark:text-white'
+                        : 'text-[#3A3D42]/75 hover:text-[#2E3238] dark:text-[#94A3B8] dark:hover:text-white'
                     }`}
                   >
                     سنتيمتر (سم)
@@ -273,8 +273,8 @@ export function CostCalculator({
                     onClick={() => handleUnitChange('m')}
                     className={`rounded-md px-3 py-1 text-xs font-bold transition-colors ${
                       unit === 'm'
-                        ? 'bg-white text-[#2E3238] shadow-xs'
-                        : 'text-[#3A3D42]/75 hover:text-[#2E3238]'
+                        ? 'bg-white text-[#2E3238] shadow-xs dark:bg-[#2A333F] dark:text-white'
+                        : 'text-[#3A3D42]/75 hover:text-[#2E3238] dark:text-[#94A3B8] dark:hover:text-white'
                     }`}
                   >
                     متر (م)
@@ -286,7 +286,7 @@ export function CostCalculator({
                 <div>
                   <label
                     htmlFor="calc-width"
-                    className="block text-xs font-medium text-[#3A3D42] mb-1"
+                    className="block text-xs font-medium text-[#3A3D42] dark:text-[#B6C0CC] mb-1"
                   >
                     العرض ({unit === 'cm' ? 'سم' : 'م'})
                   </label>
@@ -298,13 +298,13 @@ export function CostCalculator({
                     value={widthInput}
                     onChange={(e) => setWidthInput(e.target.value)}
                     placeholder={unit === 'cm' ? '150' : '1.5'}
-                    className="w-full rounded-xl border border-[#2E3238]/15 bg-white px-4 py-2.5 text-base font-bold text-[#2E3238] tabular-nums focus:border-[#3A6B8C] focus:outline-none focus:ring-2 focus:ring-[#3A6B8C]/15"
+                    className="w-full rounded-xl border border-[#2E3238]/15 bg-white px-4 py-2.5 text-base font-bold text-[#2E3238] dark:border-white/15 dark:bg-[#232932] dark:text-white tabular-nums focus:border-[#3A6B8C] dark:focus:border-[#7BB2D9] focus:outline-none focus:ring-2 focus:ring-[#3A6B8C]/15"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="calc-height"
-                    className="block text-xs font-medium text-[#3A3D42] mb-1"
+                    className="block text-xs font-medium text-[#3A3D42] dark:text-[#B6C0CC] mb-1"
                   >
                     الارتفاع ({unit === 'cm' ? 'سم' : 'م'})
                   </label>
@@ -316,13 +316,13 @@ export function CostCalculator({
                     value={heightInput}
                     onChange={(e) => setHeightInput(e.target.value)}
                     placeholder={unit === 'cm' ? '120' : '1.2'}
-                    className="w-full rounded-xl border border-[#2E3238]/15 bg-white px-4 py-2.5 text-base font-bold text-[#2E3238] tabular-nums focus:border-[#3A6B8C] focus:outline-none focus:ring-2 focus:ring-[#3A6B8C]/15"
+                    className="w-full rounded-xl border border-[#2E3238]/15 bg-white px-4 py-2.5 text-base font-bold text-[#2E3238] dark:border-white/15 dark:bg-[#232932] dark:text-white tabular-nums focus:border-[#3A6B8C] dark:focus:border-[#7BB2D9] focus:outline-none focus:ring-2 focus:ring-[#3A6B8C]/15"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="calc-qty"
-                    className="block text-xs font-medium text-[#3A3D42] mb-1"
+                    className="block text-xs font-medium text-[#3A3D42] dark:text-[#B6C0CC] mb-1"
                   >
                     العدد (قطع متطابقة)
                   </label>
@@ -336,7 +336,7 @@ export function CostCalculator({
                     onChange={(e) =>
                       setQuantity(Math.max(1, parseInt(e.target.value || '1', 10)))
                     }
-                    className="w-full rounded-xl border border-[#2E3238]/15 bg-white px-4 py-2.5 text-base font-bold text-[#2E3238] tabular-nums focus:border-[#3A6B8C] focus:outline-none focus:ring-2 focus:ring-[#3A6B8C]/15"
+                    className="w-full rounded-xl border border-[#2E3238]/15 bg-white px-4 py-2.5 text-base font-bold text-[#2E3238] dark:border-white/15 dark:bg-[#232932] dark:text-white tabular-nums focus:border-[#3A6B8C] dark:focus:border-[#7BB2D9] focus:outline-none focus:ring-2 focus:ring-[#3A6B8C]/15"
                   />
                 </div>
               </div>
@@ -344,7 +344,7 @@ export function CostCalculator({
 
             {/* 3. Profile Color */}
             <div>
-              <label className="block text-sm font-bold text-[#2E3238] mb-2.5">
+              <label className="block text-sm font-bold text-[#2E3238] dark:text-[#F1F5F9] mb-2.5">
                 3. لون المقطع
               </label>
               <div className="flex flex-wrap gap-2.5">
@@ -357,8 +357,8 @@ export function CostCalculator({
                       onClick={() => setSelectedColorId(color.id)}
                       className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-medium transition-all duration-150 ${
                         active
-                          ? 'border-[#3A6B8C] bg-white text-[#2E3238] shadow-sm ring-1 ring-[#3A6B8C]/30'
-                          : 'border-[#2E3238]/12 bg-white/80 text-[#3A3D42] hover:border-[#3A6B8C]/35 hover:bg-white'
+                          ? 'border-[#3A6B8C] bg-white text-[#2E3238] shadow-sm ring-1 ring-[#3A6B8C]/30 dark:border-[#7BB2D9] dark:bg-[#2B3543] dark:text-white dark:ring-[#7BB2D9]/35'
+                          : 'border-[#2E3238]/12 bg-white/80 text-[#3A3D42] hover:border-[#3A6B8C]/35 hover:bg-white dark:border-white/12 dark:bg-[#232932] dark:text-[#CBD5E1] dark:hover:border-[#7BB2D9]/45 dark:hover:bg-[#2A323D]'
                       }`}
                     >
                       <span
@@ -392,7 +392,7 @@ export function CostCalculator({
 
             {/* 4. Glass Color & Type */}
             <div>
-              <label className="block text-sm font-bold text-[#2E3238] mb-2.5">
+              <label className="block text-sm font-bold text-[#2E3238] dark:text-[#F1F5F9] mb-2.5">
                 4. لون ونوع الزجاج
               </label>
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
@@ -405,18 +405,18 @@ export function CostCalculator({
                       onClick={() => setSelectedGlassId(glass.id)}
                       className={`flex flex-col items-center gap-2 rounded-xl border p-2.5 text-center transition-all duration-150 ${
                         active
-                          ? 'border-[#3A6B8C] bg-white shadow-sm ring-1 ring-[#3A6B8C]/30'
-                          : 'border-[#2E3238]/12 bg-white/75 hover:border-[#3A6B8C]/35 hover:bg-white'
+                          ? 'border-[#3A6B8C] bg-white shadow-sm ring-1 ring-[#3A6B8C]/30 dark:border-[#7BB2D9] dark:bg-[#2B3543] dark:ring-[#7BB2D9]/35'
+                          : 'border-[#2E3238]/12 bg-white/75 hover:border-[#3A6B8C]/35 hover:bg-white dark:border-white/12 dark:bg-[#232932] dark:hover:border-[#7BB2D9]/45 dark:hover:bg-[#2A323D]'
                       }`}
                     >
                       <span
-                        className="h-8 w-full rounded-lg border border-[#2E3238]/12"
+                        className="h-8 w-full rounded-lg border border-[#2E3238]/12 dark:border-white/15"
                         style={{
                           background: glass.previewBg,
                           opacity: glass.previewOpacity,
                         }}
                       />
-                      <span className="text-xs font-bold text-[#2E3238]">
+                      <span className="text-xs font-bold text-[#2E3238] dark:text-[#E6ECF2]">
                         {glass.name}
                       </span>
                     </button>
@@ -424,7 +424,7 @@ export function CostCalculator({
                 })}
               </div>
               {activeGlass?.description && (
-                <p className="mt-2 text-xs text-[#3A3D42]/80">
+                <p className="mt-2 text-xs text-[#3A3D42]/80 dark:text-[#94A3B8]">
                   {activeGlass.description}
                 </p>
               )}
@@ -432,7 +432,7 @@ export function CostCalculator({
           </div>
 
           {/* Live Summary & Visual Frame Preview */}
-          <div className="flex flex-col justify-between rounded-2xl bg-[#2E3238] p-5 sm:p-7 text-white shadow-xl shadow-[#2E3238]/15 lg:col-span-5">
+          <div className="flex flex-col justify-between rounded-2xl bg-[#2E3238] dark:bg-[#101317] dark:border dark:border-white/10 p-5 sm:p-7 text-white shadow-xl shadow-[#2E3238]/15 dark:shadow-black/45 lg:col-span-5">
             <div>
               <div className="flex items-center justify-between gap-2 pb-4 border-b border-white/12">
                 <div className="flex items-center gap-2">

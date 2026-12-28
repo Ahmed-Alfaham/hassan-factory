@@ -79,12 +79,12 @@ export function PortfolioGallery({
     lightboxIndex !== null ? filteredItems[lightboxIndex] : null;
 
   return (
-    <section id="gallery" className="bg-white py-14 sm:py-20">
+    <section id="gallery" className="bg-white dark:bg-[#13161A] py-14 sm:py-20 transition-colors duration-200">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between mb-8">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold text-[#3A6B8C]">معرض الأعمال</p>
-            <h2 className="mt-1 font-[var(--font-display)] text-2xl sm:text-3xl lg:text-4xl font-bold text-[#2E3238]">
+            <p className="text-sm font-semibold text-[#3A6B8C] dark:text-[#7BB2D9]">معرض الأعمال</p>
+            <h2 className="mt-1 font-[var(--font-display)] text-2xl sm:text-3xl lg:text-4xl font-bold text-[#2E3238] dark:text-[#F1F5F9]">
               نماذج مختارة من مشاريعنا المنفذة
             </h2>
           </div>
@@ -92,7 +92,7 @@ export function PortfolioGallery({
           <div className="flex flex-wrap items-center gap-3">
             {/* Functional Segmented Filter Tabs */}
             <div
-              className="flex flex-wrap items-center gap-1 rounded-xl bg-[#EAF1F6] p-1 border border-[#2E3238]/8"
+              className="flex flex-wrap items-center gap-1 rounded-xl bg-[#EAF1F6] p-1 border border-[#2E3238]/8 dark:bg-[#1C2128] dark:border-white/10"
               role="tablist"
               aria-label="تصنيف الأعمال"
             >
@@ -107,8 +107,8 @@ export function PortfolioGallery({
                     onClick={() => setActiveFilter(category)}
                     className={`rounded-lg px-3.5 py-2 text-xs sm:text-sm font-bold transition-all duration-150 whitespace-nowrap shrink-0 ${
                       active
-                        ? 'bg-white text-[#2E3238] shadow-xs'
-                        : 'text-[#3A3D42]/80 hover:text-[#2E3238]'
+                        ? 'bg-white text-[#2E3238] shadow-xs dark:bg-[#2C3542] dark:text-white'
+                        : 'text-[#3A3D42]/80 hover:text-[#2E3238] dark:text-[#94A3B8] dark:hover:text-white'
                     }`}
                   >
                     {category}
@@ -132,11 +132,11 @@ export function PortfolioGallery({
 
         {/* Gallery Grid */}
         {filteredItems.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[#2E3238]/20 bg-[#F4F8FB] p-12 text-center">
-            <p className="text-base font-bold text-[#2E3238]">
+          <div className="rounded-2xl border border-dashed border-[#2E3238]/20 bg-[#F4F8FB] dark:border-white/15 dark:bg-[#1C2128] p-12 text-center">
+            <p className="text-base font-bold text-[#2E3238] dark:text-[#F1F5F9]">
               لا توجد صور ضمن قسم «{activeFilter}» حالياً
             </p>
-            <p className="mt-1 text-sm text-[#3A3D42]/75">
+            <p className="mt-1 text-sm text-[#3A3D42]/75 dark:text-[#94A3B8]">
               يمكنك استعراض باقي الأقسام من التبويبات أعلاه.
             </p>
           </div>
@@ -145,12 +145,12 @@ export function PortfolioGallery({
             {filteredItems.map((item, idx) => (
               <article
                 key={item.id}
-                className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#2E3238]/10 bg-[#F4F8FB]/55 transition-all duration-200 hover:border-[#3A6B8C]/35 hover:shadow-lg hover:shadow-[#2E3238]/8"
+                className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#2E3238]/10 bg-[#F4F8FB]/55 dark:border-white/10 dark:bg-[#1C2128] transition-all duration-200 hover:border-[#3A6B8C]/35 dark:hover:border-[#7BB2D9]/45 hover:shadow-lg hover:shadow-[#2E3238]/8 dark:hover:shadow-black/35"
               >
                 <button
                   type="button"
                   onClick={() => setLightboxIndex(idx)}
-                  className="relative aspect-[4/3] w-full overflow-hidden bg-[#EAF1F6] text-right focus-visible:outline-offset-[-2px]"
+                  className="relative aspect-[4/3] w-full overflow-hidden bg-[#EAF1F6] dark:bg-[#232932] text-right focus-visible:outline-offset-[-2px]"
                   aria-label={`تكبير صورة ${item.title}`}
                 >
                   <ResilientImage
@@ -180,21 +180,21 @@ export function PortfolioGallery({
                 )}
 
                 <div className="p-4 sm:p-5">
-                  <div className="flex items-center gap-2 text-xs text-[#3A6B8C] font-semibold">
+                  <div className="flex items-center gap-2 text-xs text-[#3A6B8C] dark:text-[#7BB2D9] font-semibold">
                     <span>{item.category}</span>
                     {item.specs && (
                       <>
                         <span aria-hidden="true">·</span>
-                        <span className="text-[#3A3D42]/75 font-medium truncate">
+                        <span className="text-[#3A3D42]/75 dark:text-[#94A3B8] font-medium truncate">
                           {item.specs}
                         </span>
                       </>
                     )}
                   </div>
-                  <h3 className="mt-1.5 font-[var(--font-display)] text-base sm:text-lg font-bold text-[#2E3238]">
+                  <h3 className="mt-1.5 font-[var(--font-display)] text-base sm:text-lg font-bold text-[#2E3238] dark:text-[#F1F5F9]">
                     {item.title}
                   </h3>
-                  <p className="mt-1 text-sm text-[#3A3D42]/80 line-clamp-2">
+                  <p className="mt-1 text-sm text-[#3A3D42]/80 dark:text-[#B6C0CC] line-clamp-2">
                     {item.description}
                   </p>
                 </div>

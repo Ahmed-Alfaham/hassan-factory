@@ -30,9 +30,9 @@ export function PWAInstallButton({
   if (justInstalled) {
     return (
       <span
-        className={`inline-flex items-center gap-2 rounded-lg font-semibold whitespace-nowrap shrink-0 bg-[#EAF1F6] text-[#2E3238] border border-[#3A6B8C]/25 ${sizeClass} ${className}`}
+        className={`inline-flex items-center gap-2 rounded-lg font-semibold whitespace-nowrap shrink-0 bg-[#EAF1F6] text-[#2E3238] border border-[#3A6B8C]/25 dark:bg-[#1E2A36] dark:text-[#E6ECF2] dark:border-[#7BB2D9]/35 ${sizeClass} ${className}`}
       >
-        <CheckCircle2 className="h-4 w-4 text-[#3A6B8C] shrink-0" strokeWidth={2} />
+        <CheckCircle2 className="h-4 w-4 text-[#3A6B8C] dark:text-[#7BB2D9] shrink-0" strokeWidth={2} />
         <span>التطبيق مثبّت</span>
       </span>
     );
@@ -74,7 +74,7 @@ export function PWAInstallButton({
           aria-labelledby="pwa-guide-title"
         >
           <div
-            className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-[#2E3238]/10 text-right"
+            className="w-full max-w-md rounded-2xl bg-white dark:bg-[#1C2128] p-6 shadow-2xl border border-[#2E3238]/10 dark:border-white/12 text-right transition-colors duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
@@ -82,16 +82,16 @@ export function PWAInstallButton({
                 <img
                   src="/icon-192.png"
                   alt="أيقونة تطبيق مصنع حسن"
-                  className="h-12 w-12 rounded-xl object-cover border border-[#2E3238]/10"
+                  className="h-12 w-12 rounded-xl object-cover border border-[#2E3238]/10 dark:border-white/15 bg-white"
                 />
                 <div>
                   <h3
                     id="pwa-guide-title"
-                    className="text-lg font-bold text-[#2E3238]"
+                    className="text-lg font-bold text-[#2E3238] dark:text-[#F1F5F9]"
                   >
                     تثبيت تطبيق مصنع حسن
                   </h3>
-                  <p className="text-xs text-[#3A3D42]/75">
+                  <p className="text-xs text-[#3A3D42]/75 dark:text-[#94A3B8]">
                     افتح التطبيق مباشرة من شاشتك الرئيسية بدون متصفح
                   </p>
                 </div>
@@ -99,7 +99,7 @@ export function PWAInstallButton({
               <button
                 type="button"
                 onClick={() => setShowGuide(false)}
-                className="rounded-lg p-2 text-[#3A3D42]/70 hover:bg-[#EAF1F6] hover:text-[#2E3238] transition-colors"
+                className="rounded-lg p-2 text-[#3A3D42]/70 hover:bg-[#EAF1F6] hover:text-[#2E3238] dark:text-[#94A3B8] dark:hover:bg-white/10 dark:hover:text-white transition-colors"
                 aria-label="إغلاق"
               >
                 <X className="h-5 w-5" />
@@ -107,35 +107,35 @@ export function PWAInstallButton({
             </div>
 
             {isIOS ? (
-              <div className="mt-5 space-y-3 text-sm text-[#3A3D42]">
-                <div className="flex items-start gap-3 rounded-xl bg-[#EAF1F6]/75 p-3.5">
-                  <Share className="h-5 w-5 text-[#3A6B8C] shrink-0 mt-0.5" />
+              <div className="mt-5 space-y-3 text-sm text-[#3A3D42] dark:text-[#CBD5E1]">
+                <div className="flex items-start gap-3 rounded-xl bg-[#EAF1F6]/75 dark:bg-[#232932] p-3.5">
+                  <Share className="h-5 w-5 text-[#3A6B8C] dark:text-[#7BB2D9] shrink-0 mt-0.5" />
                   <p>
-                    1. اضغط على زر <strong className="text-[#2E3238]">المشاركة (Share)</strong> أسفل شاشة Safari.
+                    1. اضغط على زر <strong className="text-[#2E3238] dark:text-white">المشاركة (Share)</strong> أسفل شاشة Safari.
                   </p>
                 </div>
-                <div className="flex items-start gap-3 rounded-xl bg-[#EAF1F6]/75 p-3.5">
-                  <PlusSquare className="h-5 w-5 text-[#3A6B8C] shrink-0 mt-0.5" />
+                <div className="flex items-start gap-3 rounded-xl bg-[#EAF1F6]/75 dark:bg-[#232932] p-3.5">
+                  <PlusSquare className="h-5 w-5 text-[#3A6B8C] dark:text-[#7BB2D9] shrink-0 mt-0.5" />
                   <p>
                     2. مرّر للأسفل واختر{' '}
-                    <strong className="text-[#2E3238]">إضافة إلى الشاشة الرئيسية / Add to Home Screen</strong>.
+                    <strong className="text-[#2E3238] dark:text-white">إضافة إلى الشاشة الرئيسية / Add to Home Screen</strong>.
                   </p>
                 </div>
               </div>
             ) : (
-              <div className="mt-5 space-y-3 text-sm text-[#3A3D42]">
-                <div className="flex items-start gap-3 rounded-xl bg-[#EAF1F6]/75 p-3.5">
-                  <Smartphone className="h-5 w-5 text-[#3A6B8C] shrink-0 mt-0.5" />
+              <div className="mt-5 space-y-3 text-sm text-[#3A3D42] dark:text-[#CBD5E1]">
+                <div className="flex items-start gap-3 rounded-xl bg-[#EAF1F6]/75 dark:bg-[#232932] p-3.5">
+                  <Smartphone className="h-5 w-5 text-[#3A6B8C] dark:text-[#7BB2D9] shrink-0 mt-0.5" />
                   <p>
                     1. اضغط على قائمة المتصفح (النقاط الثلاث أعلى الشاشة) أو زر{' '}
-                    <strong className="text-[#2E3238]">المشاركة</strong>.
+                    <strong className="text-[#2E3238] dark:text-white">المشاركة</strong>.
                   </p>
                 </div>
-                <div className="flex items-start gap-3 rounded-xl bg-[#EAF1F6]/75 p-3.5">
-                  <PlusSquare className="h-5 w-5 text-[#3A6B8C] shrink-0 mt-0.5" />
+                <div className="flex items-start gap-3 rounded-xl bg-[#EAF1F6]/75 dark:bg-[#232932] p-3.5">
+                  <PlusSquare className="h-5 w-5 text-[#3A6B8C] dark:text-[#7BB2D9] shrink-0 mt-0.5" />
                   <p>
-                    2. اختر <strong className="text-[#2E3238]">تثبيت التطبيق</strong> أو{' '}
-                    <strong className="text-[#2E3238]">إضافة إلى الشاشة الرئيسية / Add to Home Screen</strong>.
+                    2. اختر <strong className="text-[#2E3238] dark:text-white">تثبيت التطبيق</strong> أو{' '}
+                    <strong className="text-[#2E3238] dark:text-white">إضافة إلى الشاشة الرئيسية / Add to Home Screen</strong>.
                   </p>
                 </div>
               </div>

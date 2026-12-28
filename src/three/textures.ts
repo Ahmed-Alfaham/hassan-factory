@@ -18,6 +18,11 @@ function seededRandom(seed: number): () => number {
   };
 }
 
+function getEffectiveAnisotropy(renderer: THREE.WebGLRenderer): number {
+  const max = renderer.capabilities.getMaxAnisotropy();
+  return window.innerWidth <= 1024 ? Math.min(max, 4) : Math.min(max, 8);
+}
+
 function configureTexture(
   canvas: HTMLCanvasElement,
   renderer: THREE.WebGLRenderer,
@@ -30,7 +35,7 @@ function configureTexture(
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
   tex.repeat.set(repeatX, repeatY);
-  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  tex.anisotropy = getEffectiveAnisotropy(renderer);
   tex.needsUpdate = true;
   return tex;
 }
@@ -307,7 +312,7 @@ export function createArchitecturalEnvTexture(
   const envTex = new THREE.CanvasTexture(c);
   envTex.colorSpace = THREE.SRGBColorSpace;
   envTex.mapping = THREE.EquirectangularReflectionMapping;
-  envTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  envTex.anisotropy = getEffectiveAnisotropy(renderer);
   envTex.needsUpdate = true;
   return envTex;
 }
@@ -992,7 +997,7 @@ export function createSconceWashTexture(renderer: THREE.WebGLRenderer): THREE.Ca
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  tex.anisotropy = getEffectiveAnisotropy(renderer);
   tex.needsUpdate = true;
   return tex;
 }
@@ -1009,7 +1014,7 @@ export function createContactAOTexture(renderer: THREE.WebGLRenderer): THREE.Can
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 128, 128);
   const tex = new THREE.CanvasTexture(c);
-  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  tex.anisotropy = getEffectiveAnisotropy(renderer);
   tex.needsUpdate = true;
   return tex;
 }
@@ -1038,7 +1043,7 @@ export function createAbstractArtTexture(renderer: THREE.WebGLRenderer, warm = t
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  tex.anisotropy = getEffectiveAnisotropy(renderer);
   tex.needsUpdate = true;
   return tex;
 }

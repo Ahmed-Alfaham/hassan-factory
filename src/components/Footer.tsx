@@ -23,7 +23,7 @@ export function Footer({
 
   return (
     <>
-      <footer id="contact" className="bg-[#2E3238] text-white">
+      <footer id="contact" className="bg-[#2E3238] dark:bg-[#0D1014] dark:border-t dark:border-white/10 text-white transition-colors duration-200">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
             {/* Brand Column */}

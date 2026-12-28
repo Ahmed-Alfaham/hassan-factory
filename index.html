@@ -25,6 +25,11 @@
     <link rel="apple-touch-icon" href="/icon-192.png" />
     <link rel="icon" type="image/png" href="/icon-192.png" />
     <script>
+      try {
+        if (localStorage.getItem('hassan_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
       window.__deferredInstallPrompt = null;
       window.addEventListener('beforeinstallprompt', function (e) {
         e.preventDefault();
@@ -38,7 +43,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-white text-[#2E3238] antialiased selection:bg-[#3A6B8C]/15 selection:text-[#2E3238]">
+  <body class="bg-white text-[#2E3238] dark:bg-[#13161A] dark:text-[#E6ECF2] antialiased selection:bg-[#3A6B8C]/20 selection:text-[#2E3238] dark:selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

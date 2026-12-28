@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-charcoal-deep: #2e3238;
   --color-charcoal: #3a3d42;
@@ -18,6 +20,16 @@
     font-family: var(--font-body);
     color: #2e3238;
     background-color: #ffffff;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  html.dark {
+    color: #e6ecf2;
+    background-color: #13161a;
+  }
+
+  body {
+    transition: background-color 220ms ease, color 220ms ease;
   }
 
   h1,
@@ -46,6 +58,12 @@
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(46, 50, 56, 0.08);
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+
+.dark .glass-surface {
+  background: rgba(28, 33, 40, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.09);
 }
 
 .glass-header {
@@ -53,6 +71,12 @@
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(46, 50, 56, 0.08);
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+
+.dark .glass-header {
+  background: rgba(19, 22, 26, 0.9);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
 }
 
 .glass-dark {

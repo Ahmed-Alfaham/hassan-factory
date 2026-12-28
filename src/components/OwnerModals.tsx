@@ -96,19 +96,19 @@ export function OwnerAuthModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#2E3238]/65 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D1014]/70 backdrop-blur-sm p-4"
       onClick={handleClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="owner-auth-title"
     >
       <div
-        className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-[#2E3238]/10 text-right"
+        className="w-full max-w-md rounded-2xl bg-white dark:bg-[#1C2128] p-6 shadow-2xl border border-[#2E3238]/10 dark:border-white/12 text-right transition-colors duration-200"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#2E3238]/10">
+        <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#2E3238]/10 dark:border-white/10">
           <div className="flex items-center gap-3">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF1F6] text-[#3A6B8C]">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#EAF1F6] text-[#3A6B8C] dark:bg-[#25313F] dark:text-[#7BB2D9]">
               {tab === 'login' ? (
                 <Lock className="h-5 w-5" />
               ) : (
@@ -118,11 +118,11 @@ export function OwnerAuthModal({
             <div>
               <h3
                 id="owner-auth-title"
-                className="font-[var(--font-display)] text-lg font-bold text-[#2E3238]"
+                className="font-[var(--font-display)] text-lg font-bold text-[#2E3238] dark:text-[#F1F5F9]"
               >
                 {tab === 'login' ? 'دخول المالك' : 'تغيير كلمة المرور'}
               </h3>
-              <p className="text-xs text-[#3A3D42]/75">
+              <p className="text-xs text-[#3A3D42]/75 dark:text-[#94A3B8]">
                 إدارة الأسعار والألوان ومعرض الأعمال
               </p>
             </div>
@@ -130,7 +130,7 @@ export function OwnerAuthModal({
           <button
             type="button"
             onClick={handleClose}
-            className="rounded-lg p-2 text-[#3A3D42]/70 hover:bg-[#EAF1F6] hover:text-[#2E3238] transition-colors"
+            className="rounded-lg p-2 text-[#3A3D42]/70 hover:bg-[#EAF1F6] hover:text-[#2E3238] dark:text-[#94A3B8] dark:hover:bg-white/10 dark:hover:text-white transition-colors"
             aria-label="إغلاق"
           >
             <X className="h-5 w-5" />
@@ -138,7 +138,7 @@ export function OwnerAuthModal({
         </div>
 
         {/* Tabs */}
-        <div className="mt-4 grid grid-cols-2 gap-1 rounded-xl bg-[#EAF1F6] p-1">
+        <div className="mt-4 grid grid-cols-2 gap-1 rounded-xl bg-[#EAF1F6] dark:bg-[#15191E] p-1">
           <button
             type="button"
             onClick={() => {
@@ -147,8 +147,8 @@ export function OwnerAuthModal({
             }}
             className={`rounded-lg py-2 text-xs sm:text-sm font-bold transition-colors ${
               tab === 'login'
-                ? 'bg-white text-[#2E3238] shadow-xs'
-                : 'text-[#3A3D42]/75 hover:text-[#2E3238]'
+                ? 'bg-white text-[#2E3238] shadow-xs dark:bg-[#2A333F] dark:text-white'
+                : 'text-[#3A3D42]/75 hover:text-[#2E3238] dark:text-[#94A3B8] dark:hover:text-white'
             }`}
           >
             دخول المالك
@@ -161,8 +161,8 @@ export function OwnerAuthModal({
             }}
             className={`rounded-lg py-2 text-xs sm:text-sm font-bold transition-colors ${
               tab === 'password'
-                ? 'bg-white text-[#2E3238] shadow-xs'
-                : 'text-[#3A3D42]/75 hover:text-[#2E3238]'
+                ? 'bg-white text-[#2E3238] shadow-xs dark:bg-[#2A333F] dark:text-white'
+                : 'text-[#3A3D42]/75 hover:text-[#2E3238] dark:text-[#94A3B8] dark:hover:text-white'
             }`}
           >
             تغيير كلمة المرور
@@ -174,7 +174,7 @@ export function OwnerAuthModal({
             <div>
               <label
                 htmlFor="owner-password-input"
-                className="block text-sm font-bold text-[#2E3238] mb-1.5"
+                className="block text-sm font-bold text-[#2E3238] dark:text-[#E6ECF2] mb-1.5"
               >
                 كلمة مرور المالك
               </label>
@@ -188,13 +188,13 @@ export function OwnerAuthModal({
                   setLoginError('');
                 }}
                 placeholder="أدخل كلمة المرور"
-                className="w-full rounded-xl border border-[#2E3238]/15 bg-[#F4F8FB] px-4 py-2.5 text-base text-[#2E3238] focus:border-[#3A6B8C] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#3A6B8C]/15"
+                className="w-full rounded-xl border border-[#2E3238]/15 bg-[#F4F8FB] px-4 py-2.5 text-base text-[#2E3238] dark:border-white/15 dark:bg-[#232932] dark:text-white dark:placeholder:text-[#7E8A9A] focus:border-[#3A6B8C] dark:focus:border-[#7BB2D9] focus:bg-white dark:focus:bg-[#28303B] focus:outline-none focus:ring-2 focus:ring-[#3A6B8C]/15"
                 required
               />
             </div>
 
             {loginError && (
-              <p className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-xs font-medium text-red-700">
+              <p className="rounded-lg bg-red-50 border border-red-200 dark:bg-red-950/50 dark:border-red-500/35 px-3 py-2 text-xs font-medium text-red-700 dark:text-red-300">
                 {loginError}
               </p>
             )}
@@ -211,7 +211,7 @@ export function OwnerAuthModal({
             <div>
               <label
                 htmlFor="current-owner-pwd"
-                className="block text-xs font-bold text-[#2E3238] mb-1"
+                className="block text-xs font-bold text-[#2E3238] dark:text-[#E6ECF2] mb-1"
               >
                 كلمة المرور الحالية (مطلوبة)
               </label>
@@ -221,14 +221,14 @@ export function OwnerAuthModal({
                 value={currentPwd}
                 onChange={(e) => setCurrentPwd(e.target.value)}
                 placeholder="أدخل كلمة المرور الحالية"
-                className="w-full rounded-xl border border-[#2E3238]/15 bg-[#F4F8FB] px-3.5 py-2.5 text-sm text-[#2E3238] focus:border-[#3A6B8C] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-[#2E3238]/15 bg-[#F4F8FB] px-3.5 py-2.5 text-sm text-[#2E3238] dark:border-white/15 dark:bg-[#232932] dark:text-white dark:placeholder:text-[#7E8A9A] focus:border-[#3A6B8C] dark:focus:border-[#7BB2D9] focus:bg-white dark:focus:bg-[#28303B] focus:outline-none"
                 required
               />
             </div>
             <div>
               <label
                 htmlFor="new-owner-pwd"
-                className="block text-xs font-bold text-[#2E3238] mb-1"
+                className="block text-xs font-bold text-[#2E3238] dark:text-[#E6ECF2] mb-1"
               >
                 كلمة المرور الجديدة
               </label>
@@ -238,14 +238,14 @@ export function OwnerAuthModal({
                 value={newPwd}
                 onChange={(e) => setNewPwd(e.target.value)}
                 placeholder="4 أحرف أو أرقام على الأقل"
-                className="w-full rounded-xl border border-[#2E3238]/15 bg-[#F4F8FB] px-3.5 py-2.5 text-sm text-[#2E3238] focus:border-[#3A6B8C] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-[#2E3238]/15 bg-[#F4F8FB] px-3.5 py-2.5 text-sm text-[#2E3238] dark:border-white/15 dark:bg-[#232932] dark:text-white dark:placeholder:text-[#7E8A9A] focus:border-[#3A6B8C] dark:focus:border-[#7BB2D9] focus:bg-white dark:focus:bg-[#28303B] focus:outline-none"
                 required
               />
             </div>
             <div>
               <label
                 htmlFor="confirm-owner-pwd"
-                className="block text-xs font-bold text-[#2E3238] mb-1"
+                className="block text-xs font-bold text-[#2E3238] dark:text-[#E6ECF2] mb-1"
               >
                 تأكيد كلمة المرور الجديدة
               </label>
@@ -255,7 +255,7 @@ export function OwnerAuthModal({
                 value={confirmPwd}
                 onChange={(e) => setConfirmPwd(e.target.value)}
                 placeholder="أعد كتابة كلمة المرور الجديدة"
-                className="w-full rounded-xl border border-[#2E3238]/15 bg-[#F4F8FB] px-3.5 py-2.5 text-sm text-[#2E3238] focus:border-[#3A6B8C] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-[#2E3238]/15 bg-[#F4F8FB] px-3.5 py-2.5 text-sm text-[#2E3238] dark:border-white/15 dark:bg-[#232932] dark:text-white dark:placeholder:text-[#7E8A9A] focus:border-[#3A6B8C] dark:focus:border-[#7BB2D9] focus:bg-white dark:focus:bg-[#28303B] focus:outline-none"
                 required
               />
             </div>
@@ -264,8 +264,8 @@ export function OwnerAuthModal({
               <div
                 className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium ${
                   pwdFeedback.ok
-                    ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-                    : 'bg-red-50 border-red-200 text-red-700'
+                    ? 'bg-emerald-50 border-emerald-200 text-emerald-800 dark:bg-emerald-950/50 dark:border-emerald-500/35 dark:text-emerald-300'
+                    : 'bg-red-50 border-red-200 text-red-700 dark:bg-red-950/50 dark:border-red-500/35 dark:text-red-300'
                 }`}
               >
                 {pwdFeedback.ok && <CheckCircle2 className="h-4 w-4 shrink-0" />}
@@ -275,7 +275,7 @@ export function OwnerAuthModal({
 
             <button
               type="submit"
-              className="w-full rounded-xl bg-[#2E3238] py-3 text-sm font-bold text-white hover:bg-[#3A3D42] transition-colors"
+              className="w-full rounded-xl bg-[#2E3238] dark:bg-[#3A6B8C] py-3 text-sm font-bold text-white hover:bg-[#3A3D42] dark:hover:bg-[#315C7A] transition-colors"
             >
               حفظ كلمة المرور الجديدة
             </button>
@@ -352,32 +352,32 @@ export function CatalogManagerModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#2E3238]/65 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D1014]/70 backdrop-blur-sm p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="catalog-mgr-title"
     >
       <div
-        className="w-full max-w-2xl max-h-[88vh] flex flex-col rounded-2xl bg-white shadow-2xl border border-[#2E3238]/10 overflow-hidden"
+        className="w-full max-w-2xl max-h-[88vh] flex flex-col rounded-2xl bg-white dark:bg-[#1C2128] shadow-2xl border border-[#2E3238]/10 dark:border-white/12 overflow-hidden transition-colors duration-200"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-[#2E3238]/10 bg-[#F4F8FB]">
+        <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-[#2E3238]/10 dark:border-white/10 bg-[#F4F8FB] dark:bg-[#15191E]">
           <div>
             <h3
               id="catalog-mgr-title"
-              className="font-[var(--font-display)] text-lg font-bold text-[#2E3238]"
+              className="font-[var(--font-display)] text-lg font-bold text-[#2E3238] dark:text-[#F1F5F9]"
             >
               إدارة الأسعار والمقاطع والألوان
             </h3>
-            <p className="text-xs text-[#3A3D42]/75">
+            <p className="text-xs text-[#3A3D42]/75 dark:text-[#94A3B8]">
               تُحفظ جميع التعديلات فوراً وتنعكس مباشرة في الحاسبة
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-[#3A3D42]/70 hover:bg-[#EAF1F6] hover:text-[#2E3238]"
+            className="rounded-lg p-2 text-[#3A3D42]/70 hover:bg-[#EAF1F6] hover:text-[#2E3238] dark:text-[#94A3B8] dark:hover:bg-white/10 dark:hover:text-white"
             aria-label="إغلاق"
           >
             <X className="h-5 w-5" />
@@ -385,7 +385,7 @@ export function CatalogManagerModal({
         </div>
 
         {/* Section Tabs */}
-        <div className="flex items-center gap-1.5 px-5 py-3 border-b border-[#2E3238]/8 bg-white">
+        <div className="flex items-center gap-1.5 px-5 py-3 border-b border-[#2E3238]/8 dark:border-white/10 bg-white dark:bg-[#1C2128]">
           {[
             { id: 'prices' as const, label: 'أسعار المقاطع (د.ع/م²)' },
             { id: 'colors' as const, label: 'ألوان المقاطع' },
@@ -398,7 +398,7 @@ export function CatalogManagerModal({
               className={`rounded-lg px-3.5 py-2 text-xs sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0 ${
                 section === tab.id
                   ? 'bg-[#3A6B8C] text-white'
-                  : 'bg-[#EAF1F6] text-[#3A3D42] hover:bg-[#dce7f0]'
+                  : 'bg-[#EAF1F6] text-[#3A3D42] hover:bg-[#dce7f0] dark:bg-[#232932] dark:text-[#CBD5E1] dark:hover:bg-[#2C3542]'
               }`}
             >
               {tab.label}
@@ -412,7 +412,7 @@ export function CatalogManagerModal({
               {catalog.workTypes.map((wt) => (
                 <div
                   key={wt.id}
-                  className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center rounded-xl border border-[#2E3238]/10 bg-[#F4F8FB]/70 p-3.5"
+                  className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center rounded-xl border border-[#2E3238]/10 bg-[#F4F8FB]/70 dark:border-white/10 dark:bg-[#232932] p-3.5"
                 >
                   <div className="sm:col-span-5">
                     <input
@@ -421,11 +421,11 @@ export function CatalogManagerModal({
                       onChange={(e) =>
                         onUpdateWorkType({ ...wt, label: e.target.value })
                       }
-                      className="w-full rounded-lg border border-[#2E3238]/15 bg-white px-3 py-1.5 text-sm font-bold text-[#2E3238]"
+                      className="w-full rounded-lg border border-[#2E3238]/15 bg-white px-3 py-1.5 text-sm font-bold text-[#2E3238] dark:border-white/15 dark:bg-[#171B20] dark:text-white"
                     />
                   </div>
                   <div className="sm:col-span-4">
-                    <label className="block text-[11px] text-[#3A3D42]/75 mb-0.5">
+                    <label className="block text-[11px] text-[#3A3D42]/75 dark:text-[#94A3B8] mb-0.5">
                       سعر المتر الأساسي (د.ع)
                     </label>
                     <input
@@ -439,10 +439,10 @@ export function CatalogManagerModal({
                           basePricePerSqm: Math.max(0, Number(e.target.value) || 0),
                         })
                       }
-                      className="w-full rounded-lg border border-[#2E3238]/15 bg-white px-3 py-1.5 text-sm font-bold text-[#2E3238] tabular-nums"
+                      className="w-full rounded-lg border border-[#2E3238]/15 bg-white px-3 py-1.5 text-sm font-bold text-[#2E3238] dark:border-white/15 dark:bg-[#171B20] dark:text-white tabular-nums"
                     />
                   </div>
-                  <div className="sm:col-span-3 text-xs text-[#3A3D42]/75">
+                  <div className="sm:col-span-3 text-xs text-[#3A3D42]/75 dark:text-[#94A3B8]">
                     القسم: {wt.category}
                   </div>
                 </div>
@@ -456,7 +456,7 @@ export function CatalogManagerModal({
                 {catalog.profileColors.map((color) => (
                   <div
                     key={color.id}
-                    className="flex flex-wrap items-center gap-3 rounded-xl border border-[#2E3238]/10 bg-[#F4F8FB]/70 p-3"
+                    className="flex flex-wrap items-center gap-3 rounded-xl border border-[#2E3238]/10 bg-[#F4F8FB]/70 dark:border-white/10 dark:bg-[#232932] p-3"
                   >
                     <input
                       type="color"
@@ -464,7 +464,7 @@ export function CatalogManagerModal({
                       onChange={(e) =>
                         onUpsertColor({ ...color, hex: e.target.value })
                       }
-                      className="h-9 w-11 rounded-md border border-[#2E3238]/15 cursor-pointer bg-white p-0.5"
+                      className="h-9 w-11 rounded-md border border-[#2E3238]/15 dark:border-white/20 cursor-pointer bg-white dark:bg-[#171B20] p-0.5"
                       aria-label={`لون ${color.name}`}
                     />
                     <input
@@ -473,10 +473,10 @@ export function CatalogManagerModal({
                       onChange={(e) =>
                         onUpsertColor({ ...color, name: e.target.value })
                       }
-                      className="flex-1 min-w-[130px] rounded-lg border border-[#2E3238]/15 bg-white px-3 py-1.5 text-sm font-semibold text-[#2E3238]"
+                      className="flex-1 min-w-[130px] rounded-lg border border-[#2E3238]/15 bg-white px-3 py-1.5 text-sm font-semibold text-[#2E3238] dark:border-white/15 dark:bg-[#171B20] dark:text-white"
                     />
                     <div className="w-32">
-                      <label className="block text-[10px] text-[#3A3D42]/75">
+                      <label className="block text-[10px] text-[#3A3D42]/75 dark:text-[#94A3B8]">
                         زيادة السعر/م²
                       </label>
                       <input
@@ -490,14 +490,14 @@ export function CatalogManagerModal({
                             priceDeltaPerSqm: Math.max(0, Number(e.target.value) || 0),
                           })
                         }
-                        className="w-full rounded-lg border border-[#2E3238]/15 bg-white px-2.5 py-1 text-xs font-bold tabular-nums"
+                        className="w-full rounded-lg border border-[#2E3238]/15 bg-white px-2.5 py-1 text-xs font-bold text-[#2E3238] dark:border-white/15 dark:bg-[#171B20] dark:text-white tabular-nums"
                       />
                     </div>
                     <button
                       type="button"
                       onClick={() => onDeleteColor(color.id)}
                       disabled={catalog.profileColors.length <= 1}
-                      className="rounded-lg p-2 text-red-600 hover:bg-red-50 disabled:opacity-30"
+                      className="rounded-lg p-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 disabled:opacity-30"
                       aria-label={`حذف ${color.name}`}
                     >
                       <Trash2 className="h-4 w-4" />
@@ -508,9 +508,9 @@ export function CatalogManagerModal({
 
               <form
                 onSubmit={handleAddColor}
-                className="rounded-xl border border-dashed border-[#3A6B8C]/40 bg-[#EAF1F6]/50 p-4 space-y-3"
+                className="rounded-xl border border-dashed border-[#3A6B8C]/40 bg-[#EAF1F6]/50 dark:bg-[#15191E] dark:border-[#7BB2D9]/35 p-4 space-y-3"
               >
-                <p className="text-xs font-bold text-[#2E3238]">
+                <p className="text-xs font-bold text-[#2E3238] dark:text-[#F1F5F9]">
                   إضافة لون مقطع جديد
                 </p>
                 <div className="flex flex-wrap items-end gap-2.5">
@@ -518,14 +518,14 @@ export function CatalogManagerModal({
                     type="color"
                     value={newColorHex}
                     onChange={(e) => setNewColorHex(e.target.value)}
-                    className="h-9 w-11 rounded-lg border border-[#2E3238]/15 bg-white p-0.5 cursor-pointer"
+                    className="h-9 w-11 rounded-lg border border-[#2E3238]/15 dark:border-white/20 bg-white dark:bg-[#232932] p-0.5 cursor-pointer"
                   />
                   <input
                     type="text"
                     value={newColorName}
                     onChange={(e) => setNewColorName(e.target.value)}
                     placeholder="اسم اللون (مثال: ذهبي شامبين)"
-                    className="flex-1 min-w-[150px] rounded-lg border border-[#2E3238]/15 bg-white px-3 py-2 text-sm"
+                    className="flex-1 min-w-[150px] rounded-lg border border-[#2E3238]/15 bg-white px-3 py-2 text-sm text-[#2E3238] dark:border-white/15 dark:bg-[#232932] dark:text-white"
                     required
                   />
                   <input
@@ -535,7 +535,7 @@ export function CatalogManagerModal({
                     value={newColorDelta}
                     onChange={(e) => setNewColorDelta(e.target.value)}
                     placeholder="زيادة/م²"
-                    className="w-28 rounded-lg border border-[#2E3238]/15 bg-white px-3 py-2 text-sm tabular-nums"
+                    className="w-28 rounded-lg border border-[#2E3238]/15 bg-white px-3 py-2 text-sm text-[#2E3238] dark:border-white/15 dark:bg-[#232932] dark:text-white tabular-nums"
                   />
                   <button
                     type="submit"
@@ -555,10 +555,10 @@ export function CatalogManagerModal({
                 {catalog.glassOptions.map((glass) => (
                   <div
                     key={glass.id}
-                    className="flex flex-wrap items-center gap-3 rounded-xl border border-[#2E3238]/10 bg-[#F4F8FB]/70 p-3"
+                    className="flex flex-wrap items-center gap-3 rounded-xl border border-[#2E3238]/10 bg-[#F4F8FB]/70 dark:border-white/10 dark:bg-[#232932] p-3"
                   >
                     <span
-                      className="h-9 w-12 rounded-md border border-[#2E3238]/15 shrink-0"
+                      className="h-9 w-12 rounded-md border border-[#2E3238]/15 dark:border-white/15 shrink-0"
                       style={{
                         background: glass.previewBg,
                         opacity: glass.previewOpacity,
@@ -570,10 +570,10 @@ export function CatalogManagerModal({
                       onChange={(e) =>
                         onUpsertGlass({ ...glass, name: e.target.value })
                       }
-                      className="flex-1 min-w-[130px] rounded-lg border border-[#2E3238]/15 bg-white px-3 py-1.5 text-sm font-semibold text-[#2E3238]"
+                      className="flex-1 min-w-[130px] rounded-lg border border-[#2E3238]/15 bg-white px-3 py-1.5 text-sm font-semibold text-[#2E3238] dark:border-white/15 dark:bg-[#171B20] dark:text-white"
                     />
                     <div className="w-32">
-                      <label className="block text-[10px] text-[#3A3D42]/75">
+                      <label className="block text-[10px] text-[#3A3D42]/75 dark:text-[#94A3B8]">
                         زيادة السعر/م²
                       </label>
                       <input
@@ -587,14 +587,14 @@ export function CatalogManagerModal({
                             priceDeltaPerSqm: Math.max(0, Number(e.target.value) || 0),
                           })
                         }
-                        className="w-full rounded-lg border border-[#2E3238]/15 bg-white px-2.5 py-1 text-xs font-bold tabular-nums"
+                        className="w-full rounded-lg border border-[#2E3238]/15 bg-white px-2.5 py-1 text-xs font-bold text-[#2E3238] dark:border-white/15 dark:bg-[#171B20] dark:text-white tabular-nums"
                       />
                     </div>
                     <button
                       type="button"
                       onClick={() => onDeleteGlass(glass.id)}
                       disabled={catalog.glassOptions.length <= 1}
-                      className="rounded-lg p-2 text-red-600 hover:bg-red-50 disabled:opacity-30"
+                      className="rounded-lg p-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 disabled:opacity-30"
                       aria-label={`حذف ${glass.name}`}
                     >
                       <Trash2 className="h-4 w-4" />
@@ -605,9 +605,9 @@ export function CatalogManagerModal({
 
               <form
                 onSubmit={handleAddGlass}
-                className="rounded-xl border border-dashed border-[#3A6B8C]/40 bg-[#EAF1F6]/50 p-4 space-y-3"
+                className="rounded-xl border border-dashed border-[#3A6B8C]/40 bg-[#EAF1F6]/50 dark:bg-[#15191E] dark:border-[#7BB2D9]/35 p-4 space-y-3"
               >
-                <p className="text-xs font-bold text-[#2E3238]">
+                <p className="text-xs font-bold text-[#2E3238] dark:text-[#F1F5F9]">
                   إضافة نوع زجاج جديد
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
@@ -616,7 +616,7 @@ export function CatalogManagerModal({
                     value={newGlassName}
                     onChange={(e) => setNewGlassName(e.target.value)}
                     placeholder="اسم الزجاج (مثال: تربلكس أمان)"
-                    className="sm:col-span-4 rounded-lg border border-[#2E3238]/15 bg-white px-3 py-2 text-sm"
+                    className="sm:col-span-4 rounded-lg border border-[#2E3238]/15 bg-white px-3 py-2 text-sm text-[#2E3238] dark:border-white/15 dark:bg-[#232932] dark:text-white"
                     required
                   />
                   <input
@@ -624,7 +624,7 @@ export function CatalogManagerModal({
                     value={newGlassDesc}
                     onChange={(e) => setNewGlassDesc(e.target.value)}
                     placeholder="وصف مختصر"
-                    className="sm:col-span-4 rounded-lg border border-[#2E3238]/15 bg-white px-3 py-2 text-sm"
+                    className="sm:col-span-4 rounded-lg border border-[#2E3238]/15 bg-white px-3 py-2 text-sm text-[#2E3238] dark:border-white/15 dark:bg-[#232932] dark:text-white"
                   />
                   <input
                     type="number"
@@ -633,7 +633,7 @@ export function CatalogManagerModal({
                     value={newGlassDelta}
                     onChange={(e) => setNewGlassDelta(e.target.value)}
                     placeholder="زيادة/م²"
-                    className="sm:col-span-2 rounded-lg border border-[#2E3238]/15 bg-white px-3 py-2 text-sm tabular-nums"
+                    className="sm:col-span-2 rounded-lg border border-[#2E3238]/15 bg-white px-3 py-2 text-sm text-[#2E3238] dark:border-white/15 dark:bg-[#232932] dark:text-white tabular-nums"
                   />
                   <button
                     type="submit"
@@ -648,11 +648,11 @@ export function CatalogManagerModal({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-t border-[#2E3238]/10 bg-[#F4F8FB]">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-t border-[#2E3238]/10 dark:border-white/10 bg-[#F4F8FB] dark:bg-[#15191E]">
           <button
             type="button"
             onClick={onResetDefaults}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#3A3D42] hover:text-red-700 transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#3A3D42] dark:text-[#94A3B8] hover:text-red-700 dark:hover:text-red-400 transition-colors"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>استعادة الإعدادات الافتراضية</span>
@@ -660,7 +660,7 @@ export function CatalogManagerModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg bg-[#2E3238] px-5 py-2 text-sm font-bold text-white hover:bg-[#3A3D42] transition-colors"
+            className="rounded-lg bg-[#2E3238] dark:bg-[#3A6B8C] px-5 py-2 text-sm font-bold text-white hover:bg-[#3A3D42] dark:hover:bg-[#315C7A] transition-colors"
           >
             تم وحفظ التعديلات
           </button>
@@ -763,22 +763,22 @@ export function AddGalleryModal({ isOpen, onClose, onAdd }: AddGalleryModalProps
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#2E3238]/65 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D1014]/70 backdrop-blur-sm p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="add-gallery-title"
     >
       <div
-        className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl border border-[#2E3238]/10 text-right max-h-[90vh] overflow-y-auto"
+        className="w-full max-w-lg rounded-2xl bg-white dark:bg-[#1C2128] p-6 shadow-2xl border border-[#2E3238]/10 dark:border-white/12 text-right max-h-[90vh] overflow-y-auto transition-colors duration-200"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#2E3238]/10">
+        <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#2E3238]/10 dark:border-white/10">
           <div className="flex items-center gap-2.5">
-            <ImagePlus className="h-5 w-5 text-[#3A6B8C]" />
+            <ImagePlus className="h-5 w-5 text-[#3A6B8C] dark:text-[#7BB2D9]" />
             <h3
               id="add-gallery-title"
-              className="font-[var(--font-display)] text-lg font-bold text-[#2E3238]"
+              className="font-[var(--font-display)] text-lg font-bold text-[#2E3238] dark:text-[#F1F5F9]"
             >
               إضافة صورة جديدة للمعرض
             </h3>
@@ -786,7 +786,7 @@ export function AddGalleryModal({ isOpen, onClose, onAdd }: AddGalleryModalProps
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-[#3A3D42]/70 hover:bg-[#EAF1F6]"
+            className="rounded-lg p-2 text-[#3A3D42]/70 hover:bg-[#EAF1F6] dark:text-[#94A3B8] dark:hover:bg-white/10"
             aria-label="إغلاق"
           >
             <X className="h-5 w-5" />
@@ -795,12 +795,12 @@ export function AddGalleryModal({ isOpen, onClose, onAdd }: AddGalleryModalProps
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div>
-            <label className="block text-xs font-bold text-[#2E3238] mb-1.5">
+            <label className="block text-xs font-bold text-[#2E3238] dark:text-[#E6ECF2] mb-1.5">
               رفع صورة من الهاتف أو الحاسوب
             </label>
-            <label className="flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[#3A6B8C]/35 bg-[#F4F8FB] p-5 cursor-pointer hover:bg-[#EAF1F6] transition-colors">
-              <Upload className="h-6 w-6 text-[#3A6B8C]" />
-              <span className="text-sm font-semibold text-[#2E3238]">
+            <label className="flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[#3A6B8C]/35 bg-[#F4F8FB] dark:border-[#7BB2D9]/35 dark:bg-[#232932] p-5 cursor-pointer hover:bg-[#EAF1F6] dark:hover:bg-[#2A323D] transition-colors">
+              <Upload className="h-6 w-6 text-[#3A6B8C] dark:text-[#7BB2D9]" />
+              <span className="text-sm font-semibold text-[#2E3238] dark:text-[#E6ECF2]">
                 {uploading ? 'جارٍ معالجة الصورة...' : 'اضغط لاختيار صورة'}
               </span>
               <input
@@ -811,7 +811,7 @@ export function AddGalleryModal({ isOpen, onClose, onAdd }: AddGalleryModalProps
               />
             </label>
             {imageUrl && (
-              <div className="mt-3 overflow-hidden rounded-xl border border-[#2E3238]/10">
+              <div className="mt-3 overflow-hidden rounded-xl border border-[#2E3238]/10 dark:border-white/15">
                 <img
                   src={imageUrl}
                   alt="معاينة الصورة المرفوعة"
@@ -822,7 +822,7 @@ export function AddGalleryModal({ isOpen, onClose, onAdd }: AddGalleryModalProps
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#2E3238] mb-1">
+            <label className="block text-xs font-bold text-[#2E3238] dark:text-[#E6ECF2] mb-1">
               عنوان العمل
             </label>
             <input
@@ -830,20 +830,20 @@ export function AddGalleryModal({ isOpen, onClose, onAdd }: AddGalleryModalProps
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="مثال: شباك ألمنيوم أنثراسايت لمنزل في المنصور"
-              className="w-full rounded-xl border border-[#2E3238]/15 bg-[#F4F8FB] px-3.5 py-2.5 text-sm focus:border-[#3A6B8C] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#2E3238]/15 bg-[#F4F8FB] px-3.5 py-2.5 text-sm text-[#2E3238] dark:border-white/15 dark:bg-[#232932] dark:text-white focus:border-[#3A6B8C] dark:focus:border-[#7BB2D9] focus:bg-white dark:focus:bg-[#28303B] focus:outline-none"
               required
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold text-[#2E3238] mb-1">
+              <label className="block text-xs font-bold text-[#2E3238] dark:text-[#E6ECF2] mb-1">
                 التصنيف
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as GalleryCategory)}
-                className="w-full rounded-xl border border-[#2E3238]/15 bg-[#F4F8FB] px-3.5 py-2.5 text-sm focus:border-[#3A6B8C] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-[#2E3238]/15 bg-[#F4F8FB] px-3.5 py-2.5 text-sm text-[#2E3238] dark:border-white/15 dark:bg-[#232932] dark:text-white focus:border-[#3A6B8C] dark:focus:border-[#7BB2D9] focus:bg-white dark:focus:bg-[#28303B] focus:outline-none"
               >
                 {CATEGORIES.map((cat) => (
                   <option key={cat} value={cat}>
@@ -853,7 +853,7 @@ export function AddGalleryModal({ isOpen, onClose, onAdd }: AddGalleryModalProps
               </select>
             </div>
             <div>
-              <label className="block text-xs font-bold text-[#2E3238] mb-1">
+              <label className="block text-xs font-bold text-[#2E3238] dark:text-[#E6ECF2] mb-1">
                 المواصفات المختصرة (اختياري)
               </label>
               <input
@@ -861,13 +861,13 @@ export function AddGalleryModal({ isOpen, onClose, onAdd }: AddGalleryModalProps
                 value={specs}
                 onChange={(e) => setSpecs(e.target.value)}
                 placeholder="أسود مطفي · دبل كلاس"
-                className="w-full rounded-xl border border-[#2E3238]/15 bg-[#F4F8FB] px-3.5 py-2.5 text-sm focus:border-[#3A6B8C] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-[#2E3238]/15 bg-[#F4F8FB] px-3.5 py-2.5 text-sm text-[#2E3238] dark:border-white/15 dark:bg-[#232932] dark:text-white focus:border-[#3A6B8C] dark:focus:border-[#7BB2D9] focus:bg-white dark:focus:bg-[#28303B] focus:outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-[#2E3238] mb-1">
+            <label className="block text-xs font-bold text-[#2E3238] dark:text-[#E6ECF2] mb-1">
               وصف قصير
             </label>
             <textarea
@@ -875,12 +875,12 @@ export function AddGalleryModal({ isOpen, onClose, onAdd }: AddGalleryModalProps
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="نبذة عن نوع المقطع والزجاج..."
-              className="w-full rounded-xl border border-[#2E3238]/15 bg-[#F4F8FB] px-3.5 py-2 text-sm focus:border-[#3A6B8C] focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-[#2E3238]/15 bg-[#F4F8FB] px-3.5 py-2 text-sm text-[#2E3238] dark:border-white/15 dark:bg-[#232932] dark:text-white focus:border-[#3A6B8C] dark:focus:border-[#7BB2D9] focus:bg-white dark:focus:bg-[#28303B] focus:outline-none"
             />
           </div>
 
           {uploadError && (
-            <p className="rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-xs font-medium text-red-700">
+            <p className="rounded-lg bg-red-50 border border-red-200 dark:bg-red-950/50 dark:border-red-500/35 px-3 py-2 text-xs font-medium text-red-700 dark:text-red-300">
               {uploadError}
             </p>
           )}
@@ -895,7 +895,7 @@ export function AddGalleryModal({ isOpen, onClose, onAdd }: AddGalleryModalProps
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-[#2E3238]/15 px-5 py-3 text-sm font-semibold text-[#3A3D42] hover:bg-[#EAF1F6]"
+              className="rounded-xl border border-[#2E3238]/15 dark:border-white/15 px-5 py-3 text-sm font-semibold text-[#3A3D42] dark:text-[#CBD5E1] hover:bg-[#EAF1F6] dark:hover:bg-white/10"
             >
               إلغاء
             </button>

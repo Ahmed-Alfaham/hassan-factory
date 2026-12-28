@@ -13,6 +13,7 @@ import { PortfolioGallery } from './components/PortfolioGallery';
 import { ServicesSection } from './components/ServicesSection';
 import { useFactoryStore } from './hooks/useFactoryStore';
 import { useOnlineStatus } from './hooks/usePWAInstall';
+import { useTheme } from './hooks/useTheme';
 
 // Strictly lazy-loaded so Three.js & WebGL resources NEVER load or consume memory on the main page
 const House3DPage = lazy(() => import('./components/House3DPage'));
@@ -35,6 +36,7 @@ export default function App() {
   } = useFactoryStore();
 
   const isOnline = useOnlineStatus();
+  const { isDark, toggleTheme } = useTheme();
 
   const [activePage, setActivePage] = useState<'home' | 'house3d'>('home');
   const [selectedWorkTypeId, setSelectedWorkTypeId] = useState<string>(
@@ -51,9 +53,9 @@ export default function App() {
         fallback={
           <div
             dir="rtl"
-            className="fixed inset-0 flex h-[100dvh] w-screen flex-col items-center justify-center gap-3 bg-[#EAF1F6] text-[#2E3238]"
+            className="fixed inset-0 flex h-[100dvh] w-screen flex-col items-center justify-center gap-3 bg-[#EAF1F6] text-[#2E3238] dark:bg-[#13161A] dark:text-[#E6ECF2]"
           >
-            <Loader2 className="h-9 w-9 animate-spin text-[#3A6B8C]" />
+            <Loader2 className="h-9 w-9 animate-spin text-[#3A6B8C] dark:text-[#7BB2D9]" />
             <p className="font-[var(--font-display)] text-base font-bold">
               جارٍ تجهيز معاينة المنزل الـ 3D...
             </p>
@@ -70,9 +72,11 @@ export default function App() {
   }
 
   return (
-    <div dir="rtl" className="min-h-screen flex flex-col bg-white text-[#2E3238]">
+    <div dir="rtl" className="min-h-screen flex flex-col bg-white text-[#2E3238] dark:bg-[#13161A] dark:text-[#E6ECF2] transition-colors duration-200">
       <Header
         isOwner={isOwner}
+        isDark={isDark}
+        onToggleTheme={toggleTheme}
         onOpenOwnerModal={() => setOwnerModalOpen(true)}
         onLogoutOwner={logoutOwner}
         onOpenCatalogManager={() => setCatalogModalOpen(true)}
